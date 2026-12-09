@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 9 October 2026
+Last updated: 9 December 2026
 
 ## Who we are
 
@@ -38,6 +38,7 @@ We record which organisations you belong to and your role in each. In an organis
 - The tools save the token on your computer, in `~/.config/wirl/credentials.json`, in a file created so that only your user account can read it.
 - We store only a hash of each token. Beside it we keep its first few characters, its name, its scope, when it was made, when it was last used, and whether it was revoked. A token does not expire. It works until you revoke it.
 - When you connect an agent through app.wirl.dev/mcp, we store the name and return addresses the agent registers with, a hash of each sign-in code, and a token as above.
+- When Claude, or another agent, calls a wirl tool through app.wirl.dev/mcp, we receive the tool's name and the values the agent passes to it, such as an app's name or the address to share it with. We act on them as you, as the matching `wirl` command would, and keep only what that command keeps. We never receive your conversation, your files or anything else the agent holds.
 - The `wirl` tool and `@wirl/mcp` talk only to app.wirl.dev. They contain no analytics and no crash reporting. `wirl dev` also makes your app's outgoing calls from your computer, with keys you keep on your computer.
 - When you deploy, the tool uploads your app's folder. It never uploads `.env` files, the `.git`, `node_modules` or `.ssh` folders, `.npmrc` or similar files, though your server's bundle includes the code it imports from its packages.
 
