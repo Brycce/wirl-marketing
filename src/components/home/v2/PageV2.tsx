@@ -34,11 +34,10 @@ const V2_CSS = `
 .tbx .hc-wide .tb-h1 { max-width: 24ch; }
 .tbx .hc-art { max-width: 560px; margin: 36px auto 0; }
 .tbx .hc-connect { max-width: 640px; margin: 34px auto 0; }
-/* The setup block, centred with the hero: tabs, the command, the Copy key and
-   its hint, and the note under it. A multi-line snippet stays left-aligned
-   inside a centred box so its lines still read as code. */
+/* The setup block, centred with the hero: the line to paste, the Copy key,
+   and the note under it. The line stays left-aligned inside a centred box, so
+   that when it wraps it still reads as something to copy whole. */
 .tbx .hc-connect .tb-connect { margin-left: auto; margin-right: auto; max-width: 600px; }
-.tbx .hc-connect .tb-tabs { justify-content: center; }
 .tbx .hc-connect .tb-below { text-align: center; text-wrap: balance; }
 @media (max-width: 640px) {
   .tbx .hc { padding-top: 18px; padding-bottom: 22px; }
