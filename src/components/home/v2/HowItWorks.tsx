@@ -26,27 +26,51 @@ const STEPS = [
   },
 ] as const;
 
+/* The tool the three drawings follow: what the person asks for, what the
+   agent answers, and the link it ends up at. One line of asking or two. */
+export type Example = { ask: [string] | [string, string]; tool: string };
+export const EXAMPLE: Example = { ask: ['Make us a payments tool.'], tool: 'supplier-payments' };
+
 /* ---------- The three little drawings ---------- */
 
-function AskArt() {
+function AskArt({ ask, tool }: Example) {
+  const two = ask.length === 2;
   return (
     <svg viewBox="0 0 280 150" className="hw-art" aria-hidden="true" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="24" y="16" width="232" height="46" rx="16" fill={K.pinkWash} stroke={K.ink} strokeWidth="2.5" />
-      <text x="42" y="45" fontSize="16" fontWeight="700" fill={K.ink}>Make us a payments tool.</text>
-      <rect x="44" y="78" width="212" height="54" rx="16" fill={K.wash} stroke={K.ink} strokeWidth="2.5" />
-      <text x="66" y="103" fontSize="15" fontWeight="700" fill={K.ink}>On it. Building</text>
-      <text x="66" y="122" fontSize="15" fontWeight="700" fill={K.ink}>supplier-payments…</text>
-      <LogoSticker agent="claude" x={42} y={80} size={30} uid="hw-ask" />
+      {two ? (
+        <>
+          <rect x="12" y="6" width="256" height="60" rx="16" fill={K.pinkWash} stroke={K.ink} strokeWidth="2.5" />
+          <text x="28" y="31" fontSize="15" fontWeight="700" fill={K.ink}>{ask[0]}</text>
+          <text x="28" y="51" fontSize="15" fontWeight="700" fill={K.ink}>{ask[1]}</text>
+        </>
+      ) : (
+        <>
+          <rect x="24" y="16" width="232" height="46" rx="16" fill={K.pinkWash} stroke={K.ink} strokeWidth="2.5" />
+          <text x="42" y="45" fontSize="16" fontWeight="700" fill={K.ink}>{ask[0]}</text>
+        </>
+      )}
+      <g transform={two ? 'translate(0 4)' : undefined}>
+        <rect x="44" y="78" width="212" height="54" rx="16" fill={K.wash} stroke={K.ink} strokeWidth="2.5" />
+        <text x="66" y="103" fontSize="15" fontWeight="700" fill={K.ink}>On it. Building</text>
+        <text x="66" y="122" fontSize="15" fontWeight="700" fill={K.ink}>{tool}…</text>
+        <LogoSticker agent="claude" x={42} y={80} size={30} uid="hw-ask" />
+      </g>
     </svg>
   );
 }
 
-function DeployArt() {
+function DeployArt({ tool }: { tool: string }) {
+  // The pill is as wide as its link, up to the drawing's width; a longer link
+  // is squeezed to fit instead of running out of the pill.
+  const host = `acme--${tool}.wirl.run`;
+  const natural = host.length * 14 * 0.56;
+  const tw = Math.min(216, Math.round(natural));
+  const x0 = (280 - (tw + 48)) / 2;
   return (
     <svg viewBox="0 0 280 150" className="hw-art" aria-hidden="true" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="8" y="24" width="264" height="42" rx="21" fill={K.paper} stroke={K.ink} strokeWidth="2.5" />
-      <MiniLock x={27} y={45} />
-      <text x="41" y="50" fontSize="14" fontWeight="700" fill={K.ink} textLength="216" lengthAdjust="spacingAndGlyphs">acme--supplier-payments.wirl.run</text>
+      <rect x={x0} y="24" width={tw + 48} height="42" rx="21" fill={K.paper} stroke={K.ink} strokeWidth="2.5" />
+      <MiniLock x={x0 + 19} y={45} />
+      <text x={x0 + 33} y="50" fontSize="14" fontWeight="700" fill={K.ink} textLength={tw} lengthAdjust="spacingAndGlyphs">{host}</text>
       <rect x="62" y="86" width="156" height="42" rx="21" fill={K.green} stroke={K.ink} strokeWidth="2.5" />
       <path d="M82 107 l7 7 l13 -14" fill="none" stroke={K.paper} strokeWidth="3.4" />
       <text x="112" y="113" fontSize="17" fontWeight="800" fill={K.paper}>Deployed</text>
@@ -71,7 +95,6 @@ function OpenArt() {
   );
 }
 
-const ART = { ask: <AskArt />, deploy: <DeployArt />, open: <OpenArt /> };
 
 const CSS = `
 .tbx .hw { padding-top: 24px; padding-bottom: 40px; }
@@ -105,7 +128,8 @@ const CSS = `
 }
 `;
 
-export default function HowItWorks() {
+export default function HowItWorks({ example = EXAMPLE }: { example?: Example }) {
+  const ART = { ask: <AskArt {...example} />, deploy: <DeployArt tool={example.tool} />, open: <OpenArt /> };
   return (
     <section id="how-it-works" className="wrap hw" aria-labelledby="hw-title">
       <style href="tbx-hw" precedence="default">{CSS}</style>

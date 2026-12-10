@@ -19,12 +19,14 @@ import { SigninScene, OnlyScene, KeysScene, RollbackScene, ShareScene } from '..
 import { AdminTable, LogCard } from '../scenes/Admin';
 import { APPS, AppStickerArt } from '../scenes/Small';
 import { Headline, Keep, Split, Slab, faqJsonLd } from '../Page';
-import HowItWorks from './HowItWorks';
+import HowItWorks, { type Example } from './HowItWorks';
 import WhatItIs from './WhatItIs';
 import ComesWith from './ComesWith';
+import AgentSnails from './AgentSnails';
 
 // The hero's line under the headline. The headline says what Wirl is, so the
-// line under it says how: the agent deploys, and the link is company-only.
+// line under it says what that gets you (no waiting on engineering) and how:
+// you describe, the agent builds, Wirl runs it behind the company login.
 const HERO_LINE = tb.hero_p;
 
 const V2_CSS = `
@@ -47,9 +49,10 @@ const V2_CSS = `
 }
 `;
 
-/* The hero's words and an optional picture can be swapped, so other versions
-   of the hero can be tried on test pages without copying the whole page. */
-export default function PageV2({ h1 = tb.hero_h1, line = HERO_LINE, art, wide = false }: { h1?: string; line?: string; art?: ReactNode; wide?: boolean }) {
+/* The hero's words, an optional picture and the tool How it works follows can
+   be swapped, so other versions can be tried on test pages without copying the
+   whole page. */
+export default function PageV2({ h1 = tb.hero_h1, line = HERO_LINE, art, wide = false, example }: { h1?: string; line?: string; art?: ReactNode; wide?: boolean; example?: Example }) {
   return (
     <div className="tbx">
       <style href="tbx" precedence="default">{CSS}</style>
@@ -71,13 +74,14 @@ export default function PageV2({ h1 = tb.hero_h1, line = HERO_LINE, art, wide = 
         <header className={`wrap hc${wide ? ' hc-wide' : ''}`}>
           <h1 className="tb-h1"><Headline text={h1} /></h1>
           <p className="tb-lede">{line}</p>
+          <AgentSnails />
           {art && <div className="hc-art">{art}</div>}
           <div className="hc-connect">
             <Connect after={tb.connect_after} compact />
           </div>
         </header>
 
-        <HowItWorks />
+        <HowItWorks example={example} />
 
         {/* The mess */}
         <Slab tone="bg-coral">
