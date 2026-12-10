@@ -17,7 +17,7 @@ const WINDOW_TITLE = 'Paste this into your coding agent';
 const WORKS_IN = 'Works in Claude Code, Codex, Cursor, GitHub Copilot, OpenCode and anything else that can run a command.';
 
 /* compact: the line and Copy share one row inside the box, and the note sits
-   under the box with the waitlist line, so the block stays short. */
+   under the box with the sign-up line, so the block stays short. */
 export default function Connect({ id = 'connect', after, compact = false }: { id?: string; after: string; compact?: boolean }) {
   const [copied, setCopied] = useState(0);
 
@@ -53,7 +53,7 @@ export default function Connect({ id = 'connect', after, compact = false }: { id
             </div>
           </div>
           <p className="tb-below">
-            {WORKS_IN} No agent yet? <a href="#waitlist">Join the waitlist</a>.
+            {WORKS_IN} Or <a href="https://app.wirl.dev/login">sign up in the browser</a>.
           </p>
         </>
       ) : (

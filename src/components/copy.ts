@@ -83,8 +83,8 @@ export const copy: Copy = {
     { q: 'Who can open an app?', a: 'Everyone at your company, unless the builder narrows it to named people or makes it public.' },
     { q: 'What does the log record?', a: 'Who deployed, shared, opened, was refused, changed a key, or was removed, and what each app called, by host. Never request contents, never a key.' },
     { q: 'Is it a Vercel replacement?', a: 'For internal tools, yes. Vercel is still for the site you show the world.' },
-    { q: 'When can I use it?', a: 'Private beta now. Connect your agent and deploy something, or leave your email.' },
+    { q: 'When can I use it?', a: 'Today. Sign up with Google, connect your agent and deploy something.' },
   ],
   closing_h2: 'Let your people build.',
-  closing_p: "Private beta. Leave your email and we'll get you in.",
+  closing_p: 'Sign up with your work Google account and deploy your first tool today.',
 };

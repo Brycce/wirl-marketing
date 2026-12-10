@@ -63,7 +63,7 @@ const jsonLd = [
     operatingSystem: 'Web',
     url: SITE,
     description: DESCRIPTION,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Private beta' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   },
 ];
 
