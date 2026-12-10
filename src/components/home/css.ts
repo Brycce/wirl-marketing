@@ -162,16 +162,6 @@ const BASE = String.raw`
 
 /* Connect block */
 .tbx .tb-connect { margin-top: 26px; max-width: 580px; scroll-margin-top: 24px; }
-.tbx .tb-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-.tbx .tb-tab {
-  display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 14.5px; font-weight: 700; line-height: 1;
-  color: var(--text); background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 8px 13px;
-  box-shadow: 0 3px 0 var(--lift); cursor: pointer; transition: transform .09s ease, box-shadow .09s ease, background-color .15s;
-}
-.tbx .tb-tab:hover { background: var(--hover); }
-.tbx .tb-tab:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lift); }
-.tbx .tb-tab[aria-selected='true'] { background: var(--inv); color: var(--inv-text); transform: translateY(2px); box-shadow: 0 1px 0 var(--lift); }
-.tbx .tb-tab-mark { width: 16px; height: 16px; flex: none; margin-left: -2px; }
 .tbx .tb-term {
   background: #28342E; color: #E9F1EA; border: 3px solid var(--term-line); border-radius: 18px; overflow: hidden;
   box-shadow: 0 3px 0 var(--term-lift), 0 6px 0 var(--term-line);

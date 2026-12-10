@@ -54,7 +54,7 @@ export default function LegalPage({ markdown }: { markdown: string }) {
         <div className="tb-nav-links">
           <ThemeToggle />
           <a href="https://docs.wirl.dev" className="tb-plain">Docs</a>
-          <a href="https://app.wirl.dev/login" className="tb-plain">Log in</a>
+          <a href="https://app.wirl.dev/login" className="tb-plain">Sign in</a>
           <Link href="/#connect" className="tbtn"><span className="tb-phone">Connect</span><span className="tb-wide">{tb.nav_cta}</span></Link>
         </div>
       </nav>
@@ -80,7 +80,7 @@ export default function LegalPage({ markdown }: { markdown: string }) {
           <Link href="/" aria-label="Wirl home"><Wordmark size={24} /></Link>
           <div className="tb-foot-links">
             <a href="https://docs.wirl.dev">Docs</a>
-            <Link href="/#waitlist">Waitlist</Link>
+            <a href="https://app.wirl.dev/login">Sign in</a>
             <Link href="/terms">Terms</Link>
             <Link href="/privacy">Privacy</Link>
             <span>© 2026 Wirl</span>

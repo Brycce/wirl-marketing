@@ -94,7 +94,7 @@ export const APPS: AppSticker[] = [
     ),
   },
   {
-    name: 'supplier-payments', bar: K.green, barText: K.paper, tilt: 4,
+    name: 'renewals', bar: K.green, barText: K.paper, tilt: 4,
     inner: (
       <g>
         {bars(20, 48, [110, 84, 98], 14)}
@@ -157,7 +157,7 @@ export function AppStickerArt({ app }: { app: AppSticker }) {
 
 /* ---------- The built-in features, as a row of round badges ---------- */
 /* faceClass goes on the coloured face, for night mode. */
-function Badge({ fill, tilt, faceClass, children }: { fill: string; tilt: number; faceClass?: string; children: ReactNode }) {
+export function Badge({ fill, tilt, faceClass, children }: { fill: string; tilt: number; faceClass?: string; children: ReactNode }) {
   return (
     <>
       <AdminClosingNight />
