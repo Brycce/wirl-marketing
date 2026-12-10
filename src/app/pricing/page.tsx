@@ -5,7 +5,7 @@ export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
   title: 'Pricing',
-  description: 'Wirl is free to build on and free to view. Pro is $25 a month for each person who builds, with unlimited shared tools and 2,000 credits a builder.',
+  description: 'Wirl is free to build on and free to view. Pro is $25 a month for each person who builds, with unlimited tools and 2,000 credits a builder.',
   alternates: { canonical: '/pricing' },
 };
 

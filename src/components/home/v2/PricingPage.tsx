@@ -22,7 +22,7 @@ const PLANS: Plan[] = [
     blurb: 'For trying Wirl, and for a team with a few tools.',
     points: [
       'Unlimited builders and viewers',
-      '3 shared tools, and unlimited private ones',
+      '3 tools',
       '500 credits a month for AI',
       'Schedules as often as every 15 minutes',
       'Rollback for 7 days, logs for 24 hours',
@@ -33,7 +33,7 @@ const PLANS: Plan[] = [
     id: 'pro', name: 'Pro', band: 'sun', price: '$25', per: 'a builder a month',
     blurb: 'For a team that runs on the tools it builds.',
     points: [
-      'Unlimited shared tools',
+      'Unlimited tools',
       '2,000 credits a month for each builder, in one pool',
       'Pay as you go past the credits, at the same rate',
       'Schedules as often as every minute',
@@ -54,22 +54,23 @@ const PLANS: Plan[] = [
   },
 ];
 
-const EVERY_PLAN = 'On every plan: viewers are free and unlimited, private tools and deploys are unlimited, and AI on your own key is never billed.';
+const EVERY_PLAN = 'On every plan: viewers are free and unlimited, you can deploy as often as you like, and AI on your own key is never billed.';
 
 const SMALL_PRINT: { q: string; a: string }[] = [
   { q: 'Who counts as a builder?', a: 'A person who put a version live on a tool in your workspace during the billing month. Previews and deploys that never went live do not count, and a quiet month costs nothing extra. Pro bills at least one builder.' },
   { q: 'What is a credit?', a: 'One cent. Credits pay for AI model calls made on Wirl\'s key, at OpenRouter\'s price plus 35 percent. They are one pool for the whole workspace and do not carry over to the next month.' },
   { q: 'What happens when the credits run out?', a: 'On Free, AI calls on Wirl\'s key stop until the next month. On Pro they carry on, and what goes past the credits is billed at the same rate. An admin can set a monthly cap. Your tools keep running either way.' },
-  { q: 'What is a shared tool?', a: 'A tool the whole company can open, a public one, or one with at least one named person on its Access page. A tool shared with nobody is private.' },
+  { q: 'What happens at the fourth tool?', a: 'Free covers three tools in a workspace, shared or private. A fourth is refused until you delete one or move to Pro. The three you have keep running.' },
 ];
 
-// The whole table, as docs.wirl.dev/pricing has it.
+// The table of docs.wirl.dev/pricing, with one difference decided on 2026-12-10: Free counts every tool,
+// shared or private, so the docs' two rows (shared tools, private tools) are one row here.
 const ROWS: [string, string, string, string][] = [
   ['Price', '$0', '$25 a builder a month', 'From $500 a month, agreed per customer'],
   ['Builders', 'Unlimited', 'Each one billed, at least one', 'Per contract'],
   ['Viewers', 'Free, unlimited', 'Free, unlimited', 'Free, unlimited'],
-  ['Shared tools', '3', 'Unlimited', 'Unlimited'],
-  ['Private tools and deploys', 'Unlimited', 'Unlimited', 'Unlimited'],
+  ['Tools', '3', 'Unlimited', 'Unlimited'],
+  ['Deploys', 'Unlimited', 'Unlimited', 'Unlimited'],
   ['Credits each month', '500 for the workspace', '2,000 a builder, shared across the workspace', 'Per contract'],
   ['AI on Wirl\'s key', 'From credits, then it stops', 'From credits, then pay as you go at the same rate', 'Per contract'],
   ['AI on your own key', 'Never billed', 'Never billed', 'Never billed'],
@@ -226,7 +227,7 @@ export default function PricingPage() {
           </ul>
           <div className="tb-cl-card">
             <h2 className="tb-h2">Start on Free.</h2>
-            <p className="tb-lede">Sign up with your work Google account. Move to Pro when the team shares more than three tools.</p>
+            <p className="tb-lede">Sign up with your work Google account. Move to Pro when the team needs more than three tools.</p>
             <SignUpButton ink />
             <p className="tb-form-note">Already signed up? <a href={SIGN_IN}>Sign in</a> and open your Plan page.</p>
           </div>

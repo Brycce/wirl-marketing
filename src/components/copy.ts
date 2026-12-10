@@ -84,7 +84,7 @@ export const copy: Copy = {
     { q: 'What does the log record?', a: 'Who deployed, shared, opened, was refused, changed a key, or was removed, and what each app called, by host. Never request contents, never a key.' },
     { q: 'Is it a Vercel replacement?', a: 'For internal tools, yes. Vercel is still for the site you show the world.' },
     { q: 'When can I use it?', a: 'Today. Sign up with Google, connect your agent and deploy something.' },
-    { q: 'What does it cost?', a: 'Free for up to three shared tools, with unlimited builders and viewers. Pro is $25 a month for each person who builds, and viewers are always free. The pricing page has the rest.' },
+    { q: 'What does it cost?', a: 'Free for up to three tools, with unlimited builders and viewers. Pro is $25 a month for each person who builds, and viewers are always free. The pricing page has the rest.' },
   ],
   closing_h2: 'Let your people build.',
   closing_p: 'Sign up with your work Google account and deploy your first tool today.',
