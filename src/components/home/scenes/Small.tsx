@@ -157,7 +157,7 @@ export function AppStickerArt({ app }: { app: AppSticker }) {
 
 /* ---------- The built-in features, as a row of round badges ---------- */
 /* faceClass goes on the coloured face, for night mode. */
-function Badge({ fill, tilt, faceClass, children }: { fill: string; tilt: number; faceClass?: string; children: ReactNode }) {
+export function Badge({ fill, tilt, faceClass, children }: { fill: string; tilt: number; faceClass?: string; children: ReactNode }) {
   return (
     <>
       <AdminClosingNight />

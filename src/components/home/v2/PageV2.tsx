@@ -21,6 +21,7 @@ import { APPS, AppStickerArt } from '../scenes/Small';
 import { Headline, Keep, Split, Slab, faqJsonLd } from '../Page';
 import HowItWorks from './HowItWorks';
 import WhatItIs from './WhatItIs';
+import ComesWith from './ComesWith';
 
 // The hero's line under the headline. The headline says what Wirl is, so the
 // line under it says how: the agent deploys, and the link is company-only.
@@ -100,6 +101,10 @@ export default function PageV2({ h1 = tb.hero_h1, line = HERO_LINE, art, wide = 
             Your people deploy from the agent they already use. Each tool gets a <b className="whitespace-nowrap">company-only link</b>, its keys stay in a <b>vault</b>, and IT sees <b>every app in one place</b>: who built it, what it connects to, and who can open it.
           </WhatItIs>
         </Slab>
+
+        {/* What every tool comes with: the parts to build with, before the
+            slabs below go deep on sign-in and keys */}
+        <ComesWith />
 
         <Slab id="signin" tone="bg-blush">
           <Split
