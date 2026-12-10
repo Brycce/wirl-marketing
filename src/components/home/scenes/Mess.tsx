@@ -96,7 +96,7 @@ function StalePR() {
           <path d="M54 55.8 V62.2 M65 62.2 V57 Q65 53 61 53 H59" />
         </g>
         <text x={76} y={65} fontSize={18} fontWeight={800} fill={K.paper}>Open</text>
-        <text x={38} y={108} fontSize={17} fontWeight={800} fill={K.ink}>Add supplier payments</text>
+        <text x={38} y={108} fontSize={17} fontWeight={800} fill={K.ink}>Add HubSpot renewals</text>
         <text x={38} y={130} fontSize={17} fontWeight={800} fill={K.ink}>tool <tspan fill="#8A8474" fontWeight={600}>#412</tspan></text>
         {/* 23 days */}
         <g transform="translate(47 155)" fill="none" stroke={K.ink} strokeWidth={2}>

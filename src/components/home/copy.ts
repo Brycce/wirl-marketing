@@ -50,7 +50,7 @@ export const tb = {
 
   share_h2: copy.share_h2,
   share_p: copy.share_p,
-  share_cmd: 'npx wirl pull supplier-payments',
+  share_cmd: 'npx wirl pull renewals',
   share_laptop_title: copy.builtin_cards[1].title, // Same thing on your laptop
   // No managed database is claimed, and "on your laptop" is left to the title
   // above it rather than said twice in two consecutive sentences.

@@ -159,7 +159,7 @@ export default function PageV2({ h1 = tb.hero_h1, line = HERO_LINE, art, wide = 
             art={
               <div className="tb-rb">
                 <RollbackScene />
-                <div className="tb-logchip"><span className="tb-log-t">09:41</span> <b>wirl</b> rolled <span className="tb-nowrap">supplier-payments</span> back to v3</div>
+                <div className="tb-logchip"><span className="tb-log-t">09:41</span> <b>wirl</b> rolled <span className="tb-nowrap">renewals</span> back to v3</div>
               </div>
             }
           />

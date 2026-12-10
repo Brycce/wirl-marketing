@@ -94,7 +94,7 @@ export const APPS: AppSticker[] = [
     ),
   },
   {
-    name: 'supplier-payments', bar: K.green, barText: K.paper, tilt: 4,
+    name: 'renewals', bar: K.green, barText: K.paper, tilt: 4,
     inner: (
       <g>
         {bars(20, 48, [110, 84, 98], 14)}

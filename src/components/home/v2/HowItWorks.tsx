@@ -29,7 +29,7 @@ const STEPS = [
 /* The tool the three drawings follow: what the person asks for, what the
    agent answers, and the link it ends up at. One line of asking or two. */
 export type Example = { ask: [string] | [string, string]; tool: string };
-export const EXAMPLE: Example = { ask: ['Make us a payments tool.'], tool: 'supplier-payments' };
+export const EXAMPLE: Example = { ask: ['List our HubSpot renewals,', 'and Slack me every Monday.'], tool: 'renewals' };
 
 /* ---------- The three little drawings ---------- */
 

@@ -15,7 +15,7 @@ const CSS = `
 `;
 
 const APPS: { name: string; bar: string; x: number; y: number }[] = [
-  { name: 'supplier-payments', bar: K.coral, x: 40, y: 88 },
+  { name: 'renewals', bar: K.coral, x: 40, y: 88 },
   { name: 'candidate-pipeline', bar: K.lilac, x: 264, y: 88 },
   { name: 'budget-lines', bar: K.sun, x: 40, y: 226 },
   { name: 'nda-lookup', bar: K.mint, x: 264, y: 226 },

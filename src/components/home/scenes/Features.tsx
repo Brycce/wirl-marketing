@@ -9,7 +9,7 @@ import { K, Win, Term, LinkBar, Btn, Hand, Avatar, AvatarStack, Acme, GoogleG, G
   RoundSticker, NamedCursor, Stamp, CastShadow, MiniLock, Arrow } from '../kit';
 import { night } from '../css';
 
-const LINK = 'acme--supplier-payments.wirl.run';
+const LINK = 'acme--renewals.wirl.run';
 const MUTED = '#5E5A4C';
 
 /* Night, for this file and Mess.tsx (see NIGHT in css.ts for the approach).
@@ -47,14 +47,14 @@ function AccountRow({ y, who, flash }: { y: number; who: 'priya' | 'tom'; flash?
    are signing in to.) */
 export function SigninScene() {
   return (
-    <svg viewBox="0 0 560 400" className="tb-art" role="img" aria-label="A Google account chooser: Choose an account to continue to supplier-payments, with Priya Nair and Tom Abara at acme.co. A hand taps Priya's row. A No invites sticker sits on the edge of the card." strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 560 400" className="tb-art" role="img" aria-label="A Google account chooser: Choose an account to continue to renewals, with Priya Nair and Tom Abara at acme.co. A hand taps Priya's row. A No invites sticker sits on the edge of the card." strokeLinecap="round" strokeLinejoin="round">
       {/* The chooser, close up */}
       <CastShadow x={18} y={22} w={420} h={358} r={20} dx={14} dy={16} />
       <Win x={18} y={22} w={420} h={358} r={20} barH={46} bar={K.paper} dots={false}>
         <GoogleG x={46} y={45} r={10} />
         <text x={68} y={51} fontSize={17.5} fontWeight={700} fill={MUTED}>Sign in with Google</text>
         <text x={42} y={108} fontSize={29} fontWeight={800} fill={K.ink} letterSpacing="-0.02em">Choose an account</text>
-        <text x={42} y={136} fontSize={18} fontWeight={600} fill={MUTED}>to continue to <tspan fill={K.ink} fontWeight={800}>supplier-payments</tspan></text>
+        <text x={42} y={136} fontSize={18} fontWeight={600} fill={MUTED}>to continue to <tspan fill={K.ink} fontWeight={800}>renewals</tspan></text>
         <AccountRow y={154} who="priya" flash />
         <path d="M42 236 H416" stroke={K.edge} strokeWidth={2} />
         <AccountRow y={244} who="tom" />
@@ -87,7 +87,7 @@ export function SigninScene() {
 /* ---------- Company-only: the setting in front of the locked door ---------- */
 export function OnlyScene() {
   return (
-    <svg viewBox="0 0 560 418" className="tb-art" role="img" aria-label="A setting titled Who can open supplier-payments, set to Everyone at acme.co, with Only these people and Anyone with the link as the other choices. Behind it, what someone outside Acme, alex@gmail.com, sees at the same link: a big padlock and Only people at acme.co can open this." strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 560 418" className="tb-art" role="img" aria-label="A setting titled Who can open renewals, set to Everyone at acme.co, with Only these people and Anyone with the link as the other choices. Behind it, what someone outside Acme, alex@gmail.com, sees at the same link: a big padlock and Only people at acme.co can open this." strokeLinecap="round" strokeLinejoin="round">
       {/* The outsider's view. Everything in it sits right of the card in front. */}
       <CastShadow x={158} y={10} w={396} h={254} dx={12} dy={14} />
       <Win x={158} y={10} w={396} h={254} bar={K.edge} barH={40} dots={false}>
@@ -108,7 +108,7 @@ export function OnlyScene() {
         <rect x={14} y={146} width={330} height={270} rx={20} fill={K.edge} stroke={K.ink} strokeWidth={3} />
         <rect x={14} y={140} width={330} height={270} rx={20} fill={K.paper} stroke={K.ink} strokeWidth={3} />
         <text x={38} y={170} fontSize={20} fontWeight={800} fill={K.ink}>Who can open</text>
-        <text x={38} y={194} fontSize={20} fontWeight={800} fill={K.ink}>supplier-payments?</text>
+        <text x={38} y={194} fontSize={20} fontWeight={800} fill={K.ink}>renewals?</text>
         {/* Everyone at acme.co (selected). The three rows finish 12 above the
             card's own bottom edge, so the last one is not flush with it. */}
         <rect x={30} y={200} width={298} height={74} rx={16} fill={K.greenEdge} stroke={K.ink} strokeWidth={2.5} transform="translate(0 4)" />
@@ -139,11 +139,11 @@ export function OnlyScene() {
 export function KeysScene() {
   const dots = Array.from({ length: 10 }, (_, i) => i);
   return (
-    <svg viewBox="0 0 560 400" className="tb-art" role="img" aria-label="A browser at app.wirl.dev titled Keys, supplier-payments: a STRIPE_KEY field full of dots, a Save to vault button, and a Saved to vault toast. Above it the code only names env.STRIPE_KEY, and a sticker says the agent never sees it." strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 560 400" className="tb-art" role="img" aria-label="A browser at app.wirl.dev titled Keys, renewals: a STRIPE_KEY field full of dots, a Save to vault button, and a Saved to vault toast. Above it the code only names env.STRIPE_KEY, and a sticker says the agent never sees it." strokeLinecap="round" strokeLinejoin="round">
       {/* The code: only the name. It clears the vault window below it rather
           than kissing its title bar, so neither window looks sliced. */}
       <Win x={8} y={4} w={316} h={104} barH={32} bar={K.edge}>
-        <text className="mono" x={80} y={26} fontSize={17} fill={K.ink}>pay.ts</text>
+        <text className="mono" x={80} y={26} fontSize={17} fill={K.ink}>renewals.ts</text>
         <rect x={130} y={52} width={160} height={26} rx={6} fill={K.sun} />
         <text className="mono" x={24} y={72} fontSize={17} fill={K.ink}><tspan fill="#8E7CF0">new</tspan> Stripe(env.STRIPE_KEY)</text>
         <text className="mono" x={24} y={98} fontSize={17} fill="#8A8474">{'// no key in here'}</text>
@@ -152,7 +152,7 @@ export function KeysScene() {
       <CastShadow x={110} y={120} w={420} h={256} r={16} dx={14} dy={16} light />
       <Win x={110} y={120} w={420} h={256} bar={K.sun} barH={42}>
         <LinkBar x={172} y={126} w={190} h={30} text="app.wirl.dev" size={17} />
-        <text x={140} y={204} fontSize={21} fontWeight={800} fill={K.ink}>Keys · <tspan fontWeight={700}>supplier-payments</tspan></text>
+        <text x={140} y={204} fontSize={21} fontWeight={800} fill={K.ink}>Keys · <tspan fontWeight={700}>renewals</tspan></text>
         <text className="mono" x={140} y={236} fontSize={17.5} fontWeight={700} fill={MUTED}>STRIPE_KEY</text>
         <rect x={140} y={248} width={372} height={50} rx={14} fill={K.wash} stroke={K.ink} strokeWidth={2.5} />
         {dots.map((i) => <circle key={i} className={`tb-k-dot tb-k-dot-${i}`} cx={166 + i * 24} cy={273} r={7} fill={K.ink} />)}
@@ -202,7 +202,7 @@ function AppWin({ x, y, v, broken }: { x: number; y: number; v: string; broken?:
       <rect x={x + 164} y={y + 8} width={58} height={24} rx={12} fill={K.paper} stroke={K.ink} strokeWidth={2} />
       <text className="mono" x={x + 193} y={y + 26} fontSize={18} fontWeight={800} fill={K.ink} textAnchor="middle">{v}</text>
       <Acme x={x + 26} y={y + 64} r={11} />
-      <text x={x + 44} y={y + 71} fontSize={17} fontWeight={800} fill={K.ink}>Supplier payments</text>
+      <text x={x + 44} y={y + 71} fontSize={17} fontWeight={800} fill={K.ink}>Renewals</text>
       {[0, 1, 2].map((i) => (
         <g key={i}>
           <rect x={x + 14} y={y + 88 + i * 34} width={208} height={26} rx={8} fill={broken ? '#F6E3DC' : K.wash} />
@@ -230,7 +230,7 @@ function Err({ x, y, rot }: { x: number; y: number; rot: number }) {
 export function RollbackScene() {
   const arrow = 'M478 112 C462 26 202 16 172 92';
   return (
-    <svg viewBox="0 0 560 384" className="tb-art" role="img" aria-label="Two versions of supplier-payments. The new v4 throws a 500 and is stamped ROLLED BACK; a big arrow swings back to v3, which wears the Live badge." strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 560 384" className="tb-art" role="img" aria-label="Two versions of renewals. The new v4 throws a 500 and is stamped ROLLED BACK; a big arrow swings back to v3, which wears the Live badge." strokeLinecap="round" strokeLinejoin="round">
       <AppWin x={20} y={124} v="v3" />
       <g className="tb-rb-shake">
         <AppWin x={296} y={124} v="v4" broken />
@@ -275,7 +275,7 @@ export function ShareScene() {
     <>
       {/* Outside the <svg>: React only hoists a <style> into <head> from HTML. */}
       <style href="tb-dark-mess-features" precedence="default">{NIGHT_CSS}</style>
-      <svg viewBox="0 0 560 400" className="tb-art" role="img" aria-label="The link to supplier-payments in a big pill with Priya's cursor on it, and a Copy link key under it with a Copied speech bubble pointing at it. Below, Tom's terminal: npx wirl pull supplier-payments, pulled v4, npx wirl dev. Over its corner, v5 of the app with a new Export CSV button." strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 560 400" className="tb-art" role="img" aria-label="The link to renewals in a big pill with Priya's cursor on it, and a Copy link key under it with a Copied speech bubble pointing at it. Below, Tom's terminal: npx wirl pull renewals, pulled v4, npx wirl dev. Over its corner, v5 of the app with a new Export CSV button." strokeLinecap="round" strokeLinejoin="round">
         {/* 1. The link, as the object being handed over */}
         <g>
           <rect x={20} y={28} width={440} height={54} rx={27} fill={K.edge} stroke={K.ink} strokeWidth={3} transform="translate(0 6)" />
@@ -297,7 +297,7 @@ export function ShareScene() {
         <Term x={20} y={176} w={430} h={158} barH={34}>
           <Avatar who="tom" x={62} y={193} r={12} />
           <text x={82} y={199} fontSize={17.5} fill={K.termText}>Tom&apos;s laptop</text>
-          <text className="mono" x={40} y={242} fontSize={17.5} fill={K.termText}><tspan fill={K.sun}>$</tspan> npx wirl pull supplier-payments</text>
+          <text className="mono" x={40} y={242} fontSize={17.5} fill={K.termText}><tspan fill={K.sun}>$</tspan> npx wirl pull renewals</text>
           <text className="mono" x={40} y={274} fontSize={17.5} fill={K.mint}>✓ pulled v4</text>
           <text className="mono" x={40} y={306} fontSize={17.5} fill={K.termText}><tspan fill={K.sun}>$</tspan> npx wirl dev</text>
           <rect className="tb-h-caret" x={198} y={292} width={10} height={20} fill={K.sun} />
@@ -309,7 +309,7 @@ export function ShareScene() {
               <rect x={490} y={265} width={44} height={22} rx={11} fill={K.paper} stroke={K.ink} strokeWidth={2} />
               <text className="mono" x={512} y={282} fontSize={17} fontWeight={800} fill={K.ink} textAnchor="middle">v5</text>
               <Acme x={364} y={312} r={11} />
-              <text x={382} y={319} fontSize={17} fontWeight={800} fill={K.ink}>Supplier payments</text>
+              <text x={382} y={319} fontSize={17} fontWeight={800} fill={K.ink}>Renewals</text>
               <Btn x={362} y={338} w={164} h={38} label="Export CSV" size={17.5} fill={K.sun} edge={K.sunEdge} color={K.ink} />
             </Win>
           </DieCut>

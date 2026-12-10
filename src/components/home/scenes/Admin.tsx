@@ -15,7 +15,7 @@ type Row = {
 };
 
 const ROWS: Row[] = [
-  { app: 'supplier-payments', who: 'priya', agent: 'claude', uses: ['api.stripe.com'], open: { everyone: true }, last: '2 min ago', fresh: true },
+  { app: 'renewals', who: 'priya', agent: 'claude', uses: ['HubSpot', 'Stripe', 'Slack'], open: { everyone: true }, last: '2 min ago', fresh: true },
   { app: 'candidate-pipeline', who: 'mia', agent: 'cursor', uses: ['Greenhouse'], open: { people: ['mia', 'lena', 'tom'], count: 6 }, last: '1 hr ago', fresh: true },
   { app: 'incident-handover', who: 'sam', agent: 'other', uses: ['PagerDuty', 'Slack'], open: { everyone: true }, last: 'Today' },
   { app: 'nda-lookup', who: 'lena', agent: 'codex', uses: ['Google Drive'], open: { people: ['lena', 'priya'], count: 3 }, last: 'Yesterday' },
@@ -118,15 +118,15 @@ export function AdminTable() {
 }
 
 const LOG = [
-  ['09:41', 'wirl', 'rolled supplier-payments back to v3'],
+  ['09:41', 'wirl', 'rolled renewals back to v3'],
   ['09:12', 'priya@acme.co', 'set the Stripe key · browser to vault'],
-  ['09:02', 'supplier-payments', '→ api.stripe.com · 14 calls'],
+  ['09:02', 'renewals', '→ api.hubapi.com · 14 calls'],
   ['08:58', 'sam@acme.co', 'was refused at candidate-pipeline'],
 ];
 
 export function LogCard() {
   return (
-    <div className="tb-log" role="img" aria-label="The log: wirl rolled supplier-payments back to v3; priya set the Stripe key from the browser to the vault; supplier-payments called api.stripe.com 14 times; sam was refused at candidate-pipeline.">
+    <div className="tb-log" role="img" aria-label="The log: wirl rolled renewals back to v3; priya set the Stripe key from the browser to the vault; renewals called api.hubapi.com 14 times; sam was refused at candidate-pipeline.">
       <div className="tb-log-bar" aria-hidden="true"><span className="tb-dots"><i /><i /><i /></span><span>Log</span></div>
       <ol className="tb-log-lines" aria-hidden="true">
         {LOG.map(([t, who, what], i) => (
