@@ -18,7 +18,9 @@ const WORKS_IN = 'Works in Claude Code, Codex, Cursor, GitHub Copilot, OpenCode 
 
 /* compact: the line and Copy share one row inside the box, and the note sits
    under the box with the sign-up line, so the block stays short. */
-export default function Connect({ id = 'connect', after, compact = false }: { id?: string; after: string; compact?: boolean }) {
+/* signUpFirst: the page already shows the Google button above this block, so
+   the note under the box does not offer sign-up a second time. */
+export default function Connect({ id = 'connect', after, compact = false, signUpFirst = false }: { id?: string; after: string; compact?: boolean; signUpFirst?: boolean }) {
   const [copied, setCopied] = useState(0);
 
   async function copy() {
@@ -53,7 +55,7 @@ export default function Connect({ id = 'connect', after, compact = false }: { id
             </div>
           </div>
           <p className="tb-below">
-            {WORKS_IN} Or <a href="https://app.wirl.dev/login">sign up in the browser</a>.
+            {WORKS_IN}{signUpFirst ? null : <> Or <a href="https://app.wirl.dev/login">sign up in the browser</a>.</>}
           </p>
         </>
       ) : (
