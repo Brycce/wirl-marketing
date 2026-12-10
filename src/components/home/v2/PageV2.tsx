@@ -22,8 +22,9 @@ import { Headline, Keep, Split, Slab, faqJsonLd } from '../Page';
 import HowItWorks from './HowItWorks';
 import WhatItIs from './WhatItIs';
 
-// The hero's one line under the headline, for this version only.
-const HERO_LINE = 'Share the tools you vibe-code like you share a Google Doc.';
+// The hero's line under the headline. The headline says what Wirl is, so the
+// line under it says how: the agent deploys, and the link is company-only.
+const HERO_LINE = tb.hero_p;
 
 const V2_CSS = `
 .tbx .hc { text-align: center; padding-top: 44px; padding-bottom: 36px; }
@@ -95,7 +96,7 @@ export default function PageV2({ h1 = tb.hero_h1, line = HERO_LINE, art, wide = 
 
         {/* What Wirl is, said once, before the features go deep */}
         <Slab id="what-it-is" tone="bg-mint">
-          <WhatItIs title="Wirl is a secure cloud for vibe-coded internal tools.">
+          <WhatItIs title="Wirl is a secure cloud for vibecoded internal tools.">
             Your people deploy from the agent they already use. Each tool gets a <b className="whitespace-nowrap">company-only link</b>, its keys stay in a <b>vault</b>, and IT sees <b>every app in one place</b>: who built it, what it connects to, and who can open it.
           </WhatItIs>
         </Slab>
