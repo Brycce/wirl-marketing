@@ -4,14 +4,10 @@
 // place. The steps band and the feature index it replaces are left out; the
 // rest of the page is the live page's own sections.
 
-import Link from 'next/link';
 import type { ReactNode } from 'react';
-import Wordmark from '@/components/Wordmark';
-import ThemeToggle from '@/components/ThemeToggle';
-import { SnailMark } from '@/components/paper/Snail';
 import { CSS } from '../css';
 import { tb } from '../copy';
-import { GlobalDefs, GoogleG, K } from '../kit';
+import { GlobalDefs, K } from '../kit';
 import Connect from '../Connect';
 import MessStickers from '../scenes/Mess';
 import { SigninScene, OnlyScene, KeysScene, RollbackScene, ShareScene } from '../scenes/Features';
@@ -22,13 +18,12 @@ import HowItWorks, { type Example } from './HowItWorks';
 import WhatItIs from './WhatItIs';
 import ComesWith from './ComesWith';
 import AgentStickers from './AgentStickers';
+import { SiteNav, SiteFoot, SignUpButton } from './Chrome';
 
 // The hero's line under the headline. The headline says what Wirl is, so the
 // line under it says what that gets you (no waiting on engineering) and how:
 // you describe, the agent builds, Wirl runs it behind the company login.
 const HERO_LINE = tb.hero_p;
-// The product's sign-in page: new or returning, it is the same Google button.
-const SIGN_IN = 'https://app.wirl.dev/login';
 
 const V2_CSS = `
 .tbx .hc { text-align: center; padding-top: 44px; padding-bottom: 36px; }
@@ -44,10 +39,6 @@ const V2_CSS = `
    that when it wraps it still reads as something to copy whole. */
 .tbx .hc-connect .tb-connect { margin-left: auto; margin-right: auto; max-width: 600px; }
 .tbx .hc-connect .tb-below { text-align: center; text-wrap: balance; }
-/* The closing band's sign-up button, and the line under it. */
-.tbx .tb-su-go { margin-top: 26px; font-size: 18px; padding: 13px 24px 13px 14px; gap: 11px; }
-.tbx .tb-su-go svg { flex: none; }
-.tbx .tb-cl-card .tb-form-note a { color: inherit; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
 @media (max-width: 640px) {
   .tbx .hc { padding-top: 18px; padding-bottom: 22px; }
   .tbx .hc .tb-lede { font-size: 17.5px; }
@@ -64,15 +55,7 @@ export default function PageV2({ h1 = tb.hero_h1, line = HERO_LINE, art, wide = 
       <style href="tbx-v2" precedence="default">{V2_CSS}</style>
       <GlobalDefs />
 
-      <nav className="wrap tb-nav" aria-label="Main">
-        <Link href="/" aria-label="Wirl home"><Wordmark /></Link>
-        <div className="tb-nav-links">
-          <ThemeToggle />
-          <a href="https://docs.wirl.dev" className="tb-plain">Docs</a>
-          <a href={SIGN_IN} className="tb-plain">Sign in</a>
-          <a href="#connect" className="tbtn"><span className="tb-phone">Connect</span><span className="tb-wide">{tb.nav_cta}</span></a>
-        </div>
-      </nav>
+      <SiteNav home />
 
       <main>
         {/* Hero, centred */}
@@ -228,16 +211,7 @@ export default function PageV2({ h1 = tb.hero_h1, line = HERO_LINE, art, wide = 
           <div className="tb-cl-card">
             <h2 className="tb-h2"><Keep text={tb.closing_h2} /></h2>
             <p className="tb-lede">{tb.closing_p}</p>
-            {/* Sign-up is open: the button goes to the product's own sign-in
-                page, where a new person and a returning one press the same
-                Google button. tb-wl-go: sun yellow at night (scenes/Small.tsx). */}
-            <a href={SIGN_IN} className="tbtn tbtn-ink tb-wl-go tb-su-go">
-              <svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true" focusable="false">
-                <circle cx="13" cy="13" r="13" fill={K.paper} />
-                <GoogleG x={13} y={13} r={6.6} />
-              </svg>
-              Sign up with Google
-            </a>
+            <SignUpButton ink />
             <p className="tb-form-note">Or <a href="#connect">paste one line into your coding agent</a>.</p>
           </div>
           <ul className="tb-cl-stickers tb-cl-b" aria-hidden="true">
@@ -246,21 +220,7 @@ export default function PageV2({ h1 = tb.hero_h1, line = HERO_LINE, art, wide = 
         </section>
       </main>
 
-      <footer className="wrap tb-foot">
-        <div className="tb-ground" aria-hidden="true">
-          <span className="tb-crawl"><span className="tb-inch"><SnailMark size={14} /></span></span>
-        </div>
-        <div className="tb-foot-row">
-          <Link href="/" aria-label="Wirl home"><Wordmark size={24} /></Link>
-          <div className="tb-foot-links">
-            <a href="https://docs.wirl.dev">Docs</a>
-            <a href={SIGN_IN}>Sign in</a>
-            <Link href="/terms">Terms</Link>
-            <Link href="/privacy">Privacy</Link>
-            <span>© 2026 Wirl</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFoot />
     </div>
   );
 }
