@@ -1,44 +1,61 @@
 // Snails round the hero, each carrying a coding agent on its shell: the wirl
 // snail as a die-cut sticker in the page's own hand (ink outlines, flat
-// colour, a paper border), with the agent's logo sticker stuck on the shell
-// where the spiral's middle would be. The logos are the three the headline
-// row used (marks.tsx), and the fourth snail carries a plus for every other
-// agent. On a wide screen they sit in the empty margins either side of the
-// hero's text, facing in; where there is no margin they line up in one row
-// between the line and the setup block. Decoration only: the agents are
-// named in words under the setup block.
+// colour, a paper border). The agent's mark is the middle of the shell, not
+// something stuck on it: the shell takes a colour that suits the mark, the
+// mark is drawn straight onto it, and the shell's coil winds out from round
+// it. The marks are the three the headline row used (AgentIcons.tsx), drawn
+// untouched, and the fourth snail carries a plus for every other agent. On a
+// wide screen they sit in the empty margins either side of the hero's text,
+// facing in; where there is no margin they line up in one row between the
+// line and the setup block. Decoration only: the agents are named in words
+// under the setup block.
 
 import { useId } from 'react';
-import { swirlPath } from '@/components/swirl';
+import { AGENT_MARKS } from '@/components/AgentIcons';
 import { K, DieCut } from '../kit';
-import { LogoSticker } from '../marks';
 
 const W = 160;
 const H = 118;
 const BODY = K.mint;
 const SHELL = { cx: 94, cy: 58, r: 37 };
-// The same spiral as the wordmark's shell, grown to fill this one. Its outer
-// end leaves at the bottom, heading for the tail.
-const SPIRAL = swirlPath(SHELL.cx, SHELL.cy, (170 * Math.PI) / 180);
+// The shell's coil: one line that starts just outside the mark, winds once
+// round it and runs into the rim low at the front, where a shell opens.
+function coil(r0: number, r1: number, turns: number, endDeg: number): string {
+  const total = turns * Math.PI * 2;
+  const end = (endDeg * Math.PI) / 180;
+  const pts: string[] = [];
+  for (let i = 0; i <= 80; i++) {
+    const t = i / 80;
+    const r = r0 + (r1 - r0) * t;
+    const a = end - total * (1 - t);
+    pts.push(`${(SHELL.cx + r * Math.cos(a)).toFixed(2)} ${(SHELL.cy + r * Math.sin(a)).toFixed(2)}`);
+  }
+  return `M${pts[0]} L${pts.slice(1).join(' ')}`;
+}
+const COIL = coil(23.5, SHELL.r - 1, 1.12, 124);
 // Foot and head in one line: a flat sole, a tail that tapers, and the head
 // rising off the front of the foot with no chin where the two meet.
 const FOOT = 'M32 106 H124 C138 106 150 104 150 99 C150 93 138 87 124 86 H52 C47 86 45 81 45 76 A15 15 0 0 0 15 76 C15 93 19 106 32 106 Z';
 const STALKS = 'M25 66 L17 42 M36 64 L41 39';
 const EYES: [number, number][] = [[17, 40], [41, 37]];
 
-type Snail = { agent: 'claude' | 'codex' | 'cursor' | 'more'; shell: string; tilt: number; right?: boolean };
+// shell: the shell's colour, picked to sit under that agent's mark (Claude's
+// orange on peach, Codex's blue on a pale blue, Cursor's cube light on dark).
+// ink: the colour of a one-colour mark, and of the coil on a dark shell.
+type Snail = { agent: 'claude' | 'codex' | 'cursor' | 'more'; shell: string; ink?: string; tilt: number; right?: boolean };
 const SNAILS: Snail[] = [
-  { agent: 'claude', shell: K.sky, tilt: -7, right: true },
-  { agent: 'codex', shell: K.sun, tilt: 6 },
-  { agent: 'cursor', shell: K.coral, tilt: 5, right: true },
-  { agent: 'more', shell: K.lilac, tilt: -5 },
+  { agent: 'claude', shell: '#FBE2D4', tilt: -7, right: true },
+  { agent: 'codex', shell: K.blueWash, tilt: 6 },
+  { agent: 'cursor', shell: K.term, ink: K.paper, tilt: 5, right: true },
+  { agent: 'more', shell: K.sun, tilt: -5 },
 ];
 
 const clean = (s: string) => s.replace(/[^a-zA-Z0-9_-]/g, '');
 
 /* One snail, drawn facing left; `right` mirrors the animal and leaves what it
    carries the right way round. */
-function SnailSticker({ agent, shell, tilt, right = false, uid }: Snail & { uid: string }) {
+function SnailSticker({ agent, shell, ink = K.ink, tilt, right = false, uid }: Snail & { uid: string }) {
+  const mark = AGENT_MARKS.find((m) => m.id === agent);
   const flip = right ? `translate(${W} 0) scale(-1 1)` : undefined;
   const cx = right ? W - SHELL.cx : SHELL.cx;
   return (
@@ -80,17 +97,16 @@ function SnailSticker({ agent, shell, tilt, right = false, uid }: Snail & { uid:
             </g>
           ))}
           <circle cx={SHELL.cx} cy={SHELL.cy} r={SHELL.r} fill={shell} stroke={K.ink} strokeWidth={3} />
-          <path d={SPIRAL} fill="none" stroke={K.ink} strokeOpacity={0.3} strokeWidth={1.15} transform={`translate(${SHELL.cx} ${SHELL.cy}) scale(2.7) translate(${-SHELL.cx} ${-SHELL.cy})`} />
+          <path d={COIL} fill="none" stroke={ink} strokeOpacity={ink === K.ink ? 1 : 0.6} strokeWidth={2.4} />
         </g>
-        {agent === 'more' ? (
-          <g transform={`translate(${cx} ${SHELL.cy}) rotate(${-tilt})`}>
-            <g filter="url(#tb-stk)">
-              <circle r={20} fill={K.paper} />
-            </g>
-            <path d="M0 -9.5 V9.5 M-9.5 0 H9.5" fill="none" stroke={K.ink} strokeOpacity={0.5} strokeWidth={4.6} />
+        {/* The mark, in the eye of the coil. Outside the mirrored group, so a
+            snail that faces right still wears it the right way round. */}
+        {mark ? (
+          <g transform={`translate(${cx} ${SHELL.cy}) scale(${33 / 24}) translate(-12 -12)`} color={ink}>
+            {mark.icon(`${uid}-${agent}`)}
           </g>
         ) : (
-          <LogoSticker agent={agent} x={cx} y={SHELL.cy} size={32} uid={`${uid}-${agent}`} tilt={-tilt + (right ? 6 : -6)} />
+          <path d={`M${cx} ${SHELL.cy - 10} V${SHELL.cy + 10} M${cx - 10} ${SHELL.cy} H${cx + 10}`} fill="none" stroke={ink} strokeWidth={5} />
         )}
       </DieCut>
     </svg>
