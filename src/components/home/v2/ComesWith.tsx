@@ -9,9 +9,12 @@
 import type { ReactNode } from 'react';
 import { K, GoogleG, Sparkle } from '../kit';
 import { Badge } from '../scenes/Small';
-import { tb } from '../copy';
 
-const LEDE = 'Wirl is more than a place to deploy. Every tool gets these from its first deploy, and your agent already knows how to use them.';
+// The heading and the line under it are the pair Bryce said yes to on
+// 2026-12-09. "What you don't have to build" was wrong: the builder still
+// builds the tool, and what comes with it is the setting-up nobody wants.
+const TITLE = 'The boring parts, done.';
+const LEDE = 'Sign-in, a database, schedules, keys and connections, already there for every tool.';
 
 const PARTS: { title: string; body: string; art: ReactNode }[] = [
   {
@@ -87,7 +90,7 @@ const PARTS: { title: string; body: string; art: ReactNode }[] = [
 const CSS = `
 .tbx .cw { padding-top: 62px; padding-bottom: 50px; }
 .tbx .cw-head { text-align: center; max-width: 760px; margin: 0 auto; }
-.tbx .cw-head .tb-lede { margin: 16px auto 0; max-width: 54ch; }
+.tbx .cw-head .tb-lede { margin: 16px auto 0; max-width: 54ch; text-wrap: balance; }
 /* The row gap is wider than the column gap by the toy edge under each card. */
 .tbx .cw-grid { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 26px 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tbx .cw-card {
@@ -108,7 +111,7 @@ export default function ComesWith() {
     <section id="comes-with" className="wrap cw" aria-labelledby="cw-title">
       <style href="tbx-cw" precedence="default">{CSS}</style>
       <div className="cw-head">
-        <h2 id="cw-title" className="tb-h2">{tb.builtin_h2}</h2>
+        <h2 id="cw-title" className="tb-h2">{TITLE}</h2>
         <p className="tb-lede">{LEDE}</p>
       </div>
 

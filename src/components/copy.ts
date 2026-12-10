@@ -30,7 +30,7 @@ export type Copy = {
 export const copy: Copy = {
   nav_cta: 'Connect your agent',
   hero_h1: 'Wirl is where your team deploys vibecoded tools.',
-  hero_p: 'Tell your agent to deploy. Wirl hosts the app at a link only people at your company can open, with the Google account they already have.',
+  hero_p: 'Skip the engineering queue. Describe the tool, your agent builds it, Wirl runs it behind your company login.',
   hero_tag: '',
   connect_after: 'Install once, then ask the agent to deploy. The first time, approve it in the browser. No agent yet? Join the waitlist.',
   mess_h2: 'Right now, internal tools live wherever they can.',
