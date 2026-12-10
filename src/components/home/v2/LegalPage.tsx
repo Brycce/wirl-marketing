@@ -4,15 +4,11 @@
 // breaking the layout. Colours follow the page's theme variables, so night
 // mode works.
 
-import Link from 'next/link';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import Wordmark from '@/components/Wordmark';
-import ThemeToggle from '@/components/ThemeToggle';
-import { SnailMark } from '@/components/paper/Snail';
 import { CSS } from '../css';
-import { tb } from '../copy';
 import { GlobalDefs } from '../kit';
+import { SiteNav, SiteFoot } from './Chrome';
 
 const LEGAL_CSS = `
 .tbx .legal { max-width: 760px; margin: 0 auto; padding: 28px 0 72px; color: var(--text); }
@@ -49,15 +45,7 @@ export default function LegalPage({ markdown }: { markdown: string }) {
       <style href="tbx-legal" precedence="default">{LEGAL_CSS}</style>
       <GlobalDefs />
 
-      <nav className="wrap tb-nav" aria-label="Main">
-        <Link href="/" aria-label="Wirl home"><Wordmark /></Link>
-        <div className="tb-nav-links">
-          <ThemeToggle />
-          <a href="https://docs.wirl.dev" className="tb-plain">Docs</a>
-          <a href="https://app.wirl.dev/login" className="tb-plain">Sign in</a>
-          <Link href="/#connect" className="tbtn"><span className="tb-phone">Connect</span><span className="tb-wide">{tb.nav_cta}</span></Link>
-        </div>
-      </nav>
+      <SiteNav />
 
       <main className="wrap">
         <article className="legal">
@@ -72,21 +60,7 @@ export default function LegalPage({ markdown }: { markdown: string }) {
         </article>
       </main>
 
-      <footer className="wrap tb-foot">
-        <div className="tb-ground" aria-hidden="true">
-          <span className="tb-crawl"><span className="tb-inch"><SnailMark size={14} /></span></span>
-        </div>
-        <div className="tb-foot-row">
-          <Link href="/" aria-label="Wirl home"><Wordmark size={24} /></Link>
-          <div className="tb-foot-links">
-            <a href="https://docs.wirl.dev">Docs</a>
-            <a href="https://app.wirl.dev/login">Sign in</a>
-            <Link href="/terms">Terms</Link>
-            <Link href="/privacy">Privacy</Link>
-            <span>© 2026 Wirl</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFoot />
     </div>
   );
 }

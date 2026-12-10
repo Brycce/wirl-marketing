@@ -561,6 +561,10 @@ const BASE = String.raw`
 .tbx .tb-input::placeholder { color: var(--placeholder); }
 .tbx .tb-input:focus-visible { box-shadow: 0 2px 0 var(--field-edge), 0 4px 0 var(--field-line), 0 0 0 4px var(--field-ring); }
 .tbx .tb-form-note { margin-top: 14px; font-size: 14.5px; font-weight: 600; min-height: 1.3em; }
+/* The sign-up button (v2/Chrome.tsx) and the line under it in the closing band. */
+.tbx .tb-su-go { margin-top: 26px; font-size: 18px; padding: 13px 24px 13px 14px; gap: 11px; }
+.tbx .tb-su-go svg { flex: none; }
+.tbx .tb-cl-card .tb-form-note a { color: inherit; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .tbx .tb-err { color: var(--err); font-weight: 750; }
 .tbx .tb-done { display: flex; align-items: center; gap: 12px; margin-top: 28px; text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 14px 18px; box-shadow: 0 4px 0 var(--lift); }
 .tbx .tb-done-h { font-weight: 800; font-size: 19px; }
@@ -609,7 +613,7 @@ const BASE = String.raw`
 }
 .tbx .tb-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .tbx .tb-foot-row a { color: var(--link); text-decoration: none; }
-.tbx .tb-foot-links { display: flex; gap: 24px; font-size: 15px; font-weight: 650; }
+.tbx .tb-foot-links { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; font-weight: 650; }
 .tbx .tb-foot-links a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 @media (max-width: 640px) { .tbx .tb-foot-row { flex-direction: column; align-items: flex-start; } }
 
