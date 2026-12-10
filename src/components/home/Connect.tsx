@@ -14,7 +14,7 @@ import { useState } from 'react';
 
 export const SETUP_LINE = 'Set me up on wirl: run `npx -y wirl@latest setup` and follow what it prints.';
 const WINDOW_TITLE = 'Paste this into your coding agent';
-const WORKS_IN = 'Works in Claude Code, Codex, Cursor and anything else that can run a command.';
+const WORKS_IN = 'Works in Claude Code, Codex, Cursor, GitHub Copilot, OpenCode and anything else that can run a command.';
 
 /* compact: the line and Copy share one row inside the box, and the note sits
    under the box with the waitlist line, so the block stays short. */
