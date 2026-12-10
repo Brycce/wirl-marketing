@@ -24,6 +24,7 @@ import { SiteNav, SiteFoot, SignUpButton } from './Chrome';
 // line under it says what that gets you (no waiting on engineering) and how:
 // you describe, the agent builds, Wirl runs it behind the company login.
 const HERO_LINE = tb.hero_p;
+const HERO_OR = 'Already in Claude Code, Codex or Cursor? Paste this instead:';
 
 const V2_CSS = `
 .tbx .hc { text-align: center; padding-top: 44px; padding-bottom: 36px; }
@@ -33,7 +34,10 @@ const V2_CSS = `
 .tbx .hc .tb-lede { margin: 24px auto 0; max-width: 50ch; font-size: 24px; font-weight: 500; text-wrap: balance; }
 .tbx .hc-wide .tb-h1 { max-width: 24ch; }
 .tbx .hc-art { max-width: 560px; margin: 36px auto 0; }
-.tbx .hc-connect { max-width: 640px; margin: 34px auto 0; }
+.tbx .hc-signup { display: flex; justify-content: center; }
+.tbx .hc-signup .tb-su-go { margin-top: 30px; }
+.tbx .hc-or { text-align: center; margin: 0 0 12px; font-weight: 600; }
+.tbx .hc-connect { max-width: 640px; margin: 30px auto 0; }
 /* The setup block, centred with the hero: the line to paste, the Copy key,
    and the note under it. The line stays left-aligned inside a centred box, so
    that when it wraps it still reads as something to copy whole. */
@@ -64,8 +68,12 @@ export default function PageV2({ h1 = tb.hero_h1, line = HERO_LINE, art, wide = 
           <p className="tb-lede">{line}</p>
           <AgentStickers />
           {art && <div className="hc-art">{art}</div>}
+          <div className="hc-signup">
+            <SignUpButton />
+          </div>
           <div className="hc-connect">
-            <Connect after={tb.connect_after} compact />
+            <p className="hc-or">{HERO_OR}</p>
+            <Connect after={tb.connect_after} compact signUpFirst />
           </div>
         </header>
 

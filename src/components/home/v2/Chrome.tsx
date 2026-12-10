@@ -12,10 +12,11 @@ import { GoogleG, K } from '../kit';
 // The product's sign-in page: new or returning, it is the same Google button.
 export const SIGN_IN = 'https://app.wirl.dev/login';
 
-/* `home`: on the home page the setup block is on the same page, so the button
-   is a plain anchor and the browser scrolls to it. */
+/* The nav's button is sign-up, the same Google page as Sign in: most visitors
+   arrive without a coding agent open, and a sign-up is someone we can follow
+   up with. The agent's one line is in the hero, under the Google button. */
 export function SiteNav({ home = false }: { home?: boolean }) {
-  const cta = <><span className="tb-phone">Connect</span><span className="tb-wide">{tb.nav_cta}</span></>;
+  void home;
   return (
     <nav className="wrap tb-nav" aria-label="Main">
       <Link href="/" aria-label="Wirl home"><Wordmark /></Link>
@@ -24,7 +25,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
         <a href="https://docs.wirl.dev" className="tb-plain">Docs</a>
         <Link href="/pricing" className="tb-plain">Pricing</Link>
         <a href={SIGN_IN} className="tb-plain">Sign in</a>
-        {home ? <a href="#connect" className="tbtn">{cta}</a> : <Link href="/#connect" className="tbtn">{cta}</Link>}
+        <a href={SIGN_IN} className="tbtn">Sign up</a>
       </div>
     </nav>
   );
