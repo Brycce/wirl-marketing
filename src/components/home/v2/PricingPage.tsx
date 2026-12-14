@@ -207,7 +207,7 @@ export default function PricingPage() {
         </section>
 
         <section className="wrap pp-table" aria-labelledby="pp-table-title">
-          <h2 id="pp-table-title" className="tb-h2">Every plan, side by side</h2>
+          <h2 id="pp-table-title" className="tb-h2">Compare plans</h2>
           <div className="pp-scroll">
             <table>
               <thead>
