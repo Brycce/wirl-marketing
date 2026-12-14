@@ -12,8 +12,8 @@ import { SiteNav, SiteFoot, SignUpButton, SIGN_IN } from './Chrome';
 
 const CONTACT = 'support@wirl.dev';
 
-const H1 = 'Pay for builders, not viewers.';
-const LEDE = 'Everyone who opens a tool is free, on every plan. Pro is $25 a month for each person who put a version live that month.';
+const H1 = 'One price for the whole team.';
+const LEDE = 'Pro is $250 a month for your workspace, however many people build and view. Usage past the included credits is billed at a cent a credit.';
 
 type Plan = { id: string; name: string; band: string; price: string; per: string; blurb: string; points: string[]; cta: 'signup' | 'contact'; note: string };
 const PLANS: Plan[] = [
@@ -30,20 +30,20 @@ const PLANS: Plan[] = [
     cta: 'signup', note: 'No card needed.',
   },
   {
-    id: 'pro', name: 'Pro', band: 'sun', price: '$25', per: 'a builder a month',
+    id: 'pro', name: 'Pro', band: 'sun', price: '$250', per: 'a month, plus usage',
     blurb: 'For a team that runs on the tools it builds.',
     points: [
-      'Unlimited tools',
-      '2,000 credits a month for each builder, in one pool',
-      'Pay as you go past the credits, at the same rate',
+      'Unlimited builders, viewers and tools',
+      '20,000 credits a month for the workspace',
+      'Usage past the credits at a cent a credit',
       'Schedules as often as every minute',
       'Rollback for 30 days, logs for 3 days',
       'Email support',
     ],
-    cta: 'signup', note: 'Sign up, then choose Pro on your workspace\'s Plan page.',
+    cta: 'signup', note: 'Every new workspace gets its first month free. No card needed.',
   },
   {
-    id: 'enterprise', name: 'Enterprise', band: 'lilac', price: 'From $500', per: 'a month',
+    id: 'enterprise', name: 'Enterprise', band: 'lilac', price: 'Custom', per: '',
     blurb: 'For a company that needs a contract.',
     points: [
       'Builders, credits and rollback agreed with you',
@@ -57,27 +57,29 @@ const PLANS: Plan[] = [
 const EVERY_PLAN = 'On every plan: viewers are free and unlimited, you can deploy as often as you like, and AI on your own key is never billed.';
 
 const SMALL_PRINT: { q: string; a: string }[] = [
-  { q: 'Who counts as a builder?', a: 'A person who put a version live on a tool in your workspace during the billing month. Previews and deploys that never went live do not count, and a quiet month costs nothing extra. Pro bills at least one builder.' },
+  { q: 'Do more builders cost more?', a: 'No. Pro is one price for the workspace. Everyone can build and everyone can view, and the bill only moves with usage past the included credits.' },
+  { q: 'How does the free month work?', a: 'Every new workspace gets its first 30 days of Pro free, with no card. During that month AI on Wirl\'s key stops at 5,000 credits. There is one free month per company domain. When it ends you are on Free unless you choose Pro, and nothing you built stops running.' },
   { q: 'What is a credit?', a: 'One cent. Credits pay for AI model calls made on Wirl\'s key, at OpenRouter\'s price plus 35 percent. They are one pool for the whole workspace and do not carry over to the next month.' },
-  { q: 'What happens when the credits run out?', a: 'On Free, AI calls on Wirl\'s key stop until the next month. On Pro they carry on, and what goes past the credits is billed at the same rate. An admin can set a monthly cap. Your tools keep running either way.' },
+  { q: 'What happens when the credits run out?', a: 'On Free, AI calls on Wirl\'s key stop until the next month. On Pro they carry on, and what goes past the credits is billed at a cent a credit on the next invoice. An admin can set a monthly cap. Your tools keep running either way.' },
   { q: 'What happens at the fourth tool?', a: 'Free covers three tools in a workspace, shared or private. A fourth is refused until you delete one or move to Pro. The three you have keep running.' },
 ];
 
 // The table of docs.wirl.dev/pricing, with one difference decided on 2026-12-10: Free counts every tool,
 // shared or private, so the docs' two rows (shared tools, private tools) are one row here.
 const ROWS: [string, string, string, string][] = [
-  ['Price', '$0', '$25 a builder a month', 'From $500 a month, agreed per customer'],
-  ['Builders', 'Unlimited', 'Each one billed, at least one', 'Per contract'],
+  ['Price', '$0', '$250 a month, plus usage past the credits', 'Custom, agreed per customer'],
+  ['Builders', 'Unlimited', 'Unlimited', 'Per contract'],
   ['Viewers', 'Free, unlimited', 'Free, unlimited', 'Free, unlimited'],
   ['Tools', '3', 'Unlimited', 'Unlimited'],
   ['Deploys', 'Unlimited', 'Unlimited', 'Unlimited'],
-  ['Credits each month', '500 for the workspace', '2,000 a builder, shared across the workspace', 'Per contract'],
+  ['Credits each month', '500 for the workspace', '20,000 for the workspace', 'Per contract'],
   ['AI on Wirl\'s key', 'From credits, then it stops', 'From credits, then pay as you go at the same rate', 'Per contract'],
   ['AI on your own key', 'Never billed', 'Never billed', 'Never billed'],
   ['Schedules', 'Every 15 minutes at most', 'Every minute', 'Every minute'],
   ['Rollback', 'Versions from the last 7 days, never fewer than 3', '30 days, the last 10 versions at most', 'Per contract'],
   ['Logs', 'Last 24 hours', 'Last 3 days', 'Export, per contract'],
   ['Support', 'Docs', 'Email', 'Named contact, SLA'],
+  ['First month', 'Always free', 'Free, no card; AI stops at 5,000 credits', 'Per contract'],
 ];
 
 const PP_CSS = `
@@ -205,7 +207,7 @@ export default function PricingPage() {
         </section>
 
         <section className="wrap pp-table" aria-labelledby="pp-table-title">
-          <h2 id="pp-table-title" className="tb-h2">Every plan, side by side</h2>
+          <h2 id="pp-table-title" className="tb-h2">Compare plans</h2>
           <div className="pp-scroll">
             <table>
               <thead>
@@ -226,8 +228,8 @@ export default function PricingPage() {
             {APPS.slice(0, 4).map((app) => <li key={app.name}><AppStickerArt app={app} /></li>)}
           </ul>
           <div className="tb-cl-card">
-            <h2 className="tb-h2">Start on Free.</h2>
-            <p className="tb-lede">Sign up with your work Google account. Move to Pro when the team needs more than three tools.</p>
+            <h2 className="tb-h2">Start with a free month.</h2>
+            <p className="tb-lede">Sign up with your work Google account and your workspace is on Pro for its first 30 days. No card needed.</p>
             <SignUpButton ink />
             <p className="tb-form-note">Already signed up? <a href={SIGN_IN}>Sign in</a> and open your Plan page.</p>
           </div>
