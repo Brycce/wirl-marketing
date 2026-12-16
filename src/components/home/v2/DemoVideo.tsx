@@ -25,9 +25,10 @@ const CSS = `
 `;
 
 const SUMMARY =
-  'A person pastes the line from wirl.dev into Claude Code and approves one sign-in. They ask for a renewals board from HubSpot, ' +
-  'and Claude Code builds it and deploys it to its own link. They connect HubSpot on the wirl page, so the key never goes into the code or the chat. ' +
-  'The board opens for a colleague at the same company, someone outside the company is turned away, and the admin page lists every wirl, who built it and what it uses.';
+  'A person pastes the line from wirl.dev into Claude Code and approves one sign-in. They ask for a job to run every weekday at 8: ' +
+  'find HubSpot renewals closing in the next 30 days, draft an email to each account, and post the drafts to #renewals in Slack. ' +
+  'Claude Code writes it and deploys it with that schedule. They sign in to HubSpot, Slack and Gmail on the wirl page, so no key goes into the code or the chat. ' +
+  'At 8 the drafts arrive in Slack, the account owner opens one and sends it from their own Gmail, and the admin page shows the systems it uses and every call it made.';
 
 export default function DemoVideo() {
   const video = useRef<HTMLVideoElement>(null);
@@ -66,7 +67,7 @@ export default function DemoVideo() {
         playsInline
         preload="metadata"
         poster="/video/wirl-demo-desktop-poster.jpg"
-        aria-label="How Wirl works, in a 47-second video"
+        aria-label="How Wirl works, in a 90-second video"
         aria-describedby="demo-summary"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
