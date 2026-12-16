@@ -25,11 +25,12 @@ const CSS = `
 `;
 
 const SUMMARY =
-  'A person pastes the line from wirl.dev into Claude Code and approves one sign-in. They describe a job to run every weekday at 8: ' +
-  'find renewals closing in the next 30 days in HubSpot, draft an email to each account, and post the drafts to Slack. ' +
-  'Claude Code writes it and deploys it. Every wirl comes with a database, schedules, AI models with no key needed, company sign-in and app connections. ' +
-  'They connect the apps it pulls data from and pushes data to, and the keys stay in Wirl. At 8 the drafts arrive, a person reviews one and sends it from their own account. ' +
-  'They share it with a teammate by name, who signs in and sees only her own drafts. The admin page shows which apps it connects to and every call it made.';
+  'A Slack message says three renewal emails are drafted; one is opened and sent from Gmail. One sentence built that: ' +
+  'it is typed into Claude Code, deployed, and goes live at its own link, running every weekday at 8. ' +
+  'Built into every wirl: a database, schedules, AI models with no API key, and company sign-in. ' +
+  'It connects to the apps a team already uses, such as HubSpot, Slack, Gmail, Salesforce, Notion and GitHub, to pull data in and push it out, with OAuth handled. ' +
+  'Other wirls follow: a time-off calendar, an invoice chaser, a standup bot. It is shared with a teammate, who signs in with her company account. ' +
+  'IT sees every connection and every call. It ends on the line from wirl.dev.';
 
 export default function DemoVideo() {
   const video = useRef<HTMLVideoElement>(null);
@@ -68,7 +69,7 @@ export default function DemoVideo() {
         playsInline
         preload="metadata"
         poster="/video/wirl-demo-desktop-poster.jpg"
-        aria-label="How Wirl works, in a video under two minutes"
+        aria-label="How Wirl works, in a 30-second video"
         aria-describedby="demo-summary"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
