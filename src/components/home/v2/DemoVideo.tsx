@@ -25,12 +25,12 @@ const CSS = `
 `;
 
 const SUMMARY =
-  'A Slack message says three renewal emails are drafted; one is opened and sent from Gmail. One sentence built that: ' +
-  'it is typed into Claude Code, deployed, and goes live at its own link, running every weekday at 8. ' +
-  'Built into every wirl: a database, schedules, AI models with no API key, and company sign-in. ' +
-  'It connects to the apps a team already uses, such as HubSpot, Slack, Gmail, Salesforce, Notion and GitHub, to pull data in and push it out, with OAuth handled. ' +
-  'Other wirls follow: a time-off calendar, an invoice chaser, a standup bot. It is shared with a teammate, who signs in with her company account. ' +
-  'IT sees every connection and every call. It ends on the line from wirl.dev.';
+  'A Slack message says three renewal emails are drafted; one is opened on its review page and sent from Gmail. One chat with Claude built that. ' +
+  'In Claude Code, the person asks for a job that runs every weekday at 8, finds renewals closing in 30 days in HubSpot, drafts an email to each account and posts the drafts to Slack. ' +
+  'Claude writes it, deploys it with wirl, and asks them to sign in to HubSpot, Slack and Gmail. Built into every wirl: a database, schedules, AI models with no API key, and company sign-in. ' +
+  'It connects to the apps a team already uses; on its connections page each app is signed in once, with OAuth handled. Other wirls follow: a time-off calendar, an invoice chaser, a standup bot. ' +
+  'They ask Claude to share it with a teammate, who signs in with her company account and sees her own drafts. IT sees every connection and every call. ' +
+  'It ends: Build what your team needs. Deploy it with Wirl.';
 
 export default function DemoVideo() {
   const video = useRef<HTMLVideoElement>(null);
@@ -69,7 +69,7 @@ export default function DemoVideo() {
         playsInline
         preload="metadata"
         poster="/video/wirl-demo-desktop-poster.jpg"
-        aria-label="How Wirl works, in a 30-second video"
+        aria-label="How Wirl works, in a 32-second video"
         aria-describedby="demo-summary"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
