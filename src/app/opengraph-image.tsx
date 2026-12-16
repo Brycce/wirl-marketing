@@ -1,10 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ImageResponse } from 'next/og';
+import { copy } from '@/components/copy';
 import { EYE_R, MARK_HEIGHT, MARK_STROKE, MARK_WIDTH, NECK, STALKS, shellPath } from '@/components/mark';
 
-// The social card, drawn to match the page: the hero headline with the agent
-// logos as stickers, and the app on its company link beside it, on a sun disc.
+// The social card, drawn to match the page: the hero's headline and line (read
+// from copy.ts, so the card follows the page), the agent logos as stickers, and
+// the app on its company link beside it, on a sun disc.
 
 const SHELL = shellPath();
 
@@ -15,6 +17,7 @@ const WASH = '#F3ECDD';
 const SUN = '#FFD23F';
 const GREEN = '#2E9D5B';
 const EDGE = '#E4D9C3';
+const DIM = '#5A5F52';
 
 // The agent logos (from components/AgentIcons.tsx, LobeHub Icons, MIT), drawn
 // flat here because the image renderer cannot take the React fragments there.
@@ -42,7 +45,7 @@ const LOGOS: { id: string; tilt: number; art: React.ReactNode }[] = [
 ];
 
 export const dynamic = 'force-static';
-export const alt = 'Wirl. Build internal tools with Claude Code, Codex or Cursor, and deploy them behind your company login.';
+export const alt = `${copy.hero_h1} ${copy.hero_p}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -92,7 +95,6 @@ function Row({ name, amount, paid }: { name: string; amount: string; paid?: bool
 
 export default async function Image() {
   const [bold, regular] = await Promise.all([fontFile('Inter-700.ttf'), fontFile('Inter-500.ttf')]);
-  const line = { display: 'flex', alignItems: 'center' } as const;
 
   return new ImageResponse(
     (
@@ -114,25 +116,23 @@ export default async function Image() {
             <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: -1.8, lineHeight: 1 }}>wirl</div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', marginTop: 64, fontSize: 62, fontWeight: 700, letterSpacing: -2.7, lineHeight: 1.08 }}>
-            <div style={line}>Build internal tools</div>
-            <div style={line}>
-              with
-              <div style={{ display: 'flex', marginLeft: 10 }}>
-                {LOGOS.map((m) => (
-                  <Sticker key={m.id} tilt={m.tilt}>
-                    <svg width="32" height="32" viewBox="0 0 24 24">{m.art}</svg>
-                  </Sticker>
-                ))}
-                <Sticker tilt={4}>
-                  <svg width="28" height="28" viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" fill="none" stroke={INK} strokeOpacity="0.45" strokeWidth="2.8" strokeLinecap="round" />
-                  </svg>
-                </Sticker>
-              </div>
-            </div>
-            <div style={line}>Deploy them behind</div>
-            <div style={line}>your company login.</div>
+          <div style={{ display: 'flex', marginTop: 52, width: 620, fontSize: 68, fontWeight: 700, letterSpacing: -3, lineHeight: 1.06 }}>
+            {copy.hero_h1}
+          </div>
+          <div style={{ display: 'flex', marginTop: 26, width: 600, fontSize: 27, fontWeight: 500, lineHeight: 1.35, color: DIM }}>
+            {copy.hero_p}
+          </div>
+          <div style={{ display: 'flex', marginTop: 30, marginLeft: -8 }}>
+            {LOGOS.map((m) => (
+              <Sticker key={m.id} tilt={m.tilt}>
+                <svg width="32" height="32" viewBox="0 0 24 24">{m.art}</svg>
+              </Sticker>
+            ))}
+            <Sticker tilt={4}>
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" fill="none" stroke={INK} strokeOpacity="0.45" strokeWidth="2.8" strokeLinecap="round" />
+              </svg>
+            </Sticker>
           </div>
         </div>
 
