@@ -5,6 +5,7 @@
 // theme variables, so it follows night mode; the little drawings keep their
 // own colours like every other picture on the page.
 
+import DemoVideo from './DemoVideo';
 import { K, GoogleG, MiniLock } from '../kit';
 import { LogoSticker } from '../marks';
 
@@ -137,6 +138,8 @@ export default function HowItWorks({ example = EXAMPLE }: { example?: Example })
         <h2 id="hw-title" className="tb-h2">How it works</h2>
         <p className="tb-lede">Your people build the tool with the agent they already use. Wirl hosts it behind your company login, and IT can see all of it.</p>
       </div>
+
+      <DemoVideo />
 
       <ol className="hw-steps">
         {STEPS.map((s, i) => (
