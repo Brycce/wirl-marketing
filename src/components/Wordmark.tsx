@@ -1,22 +1,22 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { SnailMark, BODY_REST, bodyPath, headShiftForLength } from './paper/Snail';
-import { pinnedShellLength, pinnedShellPath, SHELL_BOB_BACK_TURNS, SHELL_OPEN_TURNS, SHELL_REST_TURNS, SHELL_RETRACT_TURNS } from './swirl';
+import { SnailMark } from './paper/Snail';
+import { NECK_UP, neckReach, shellLength, shellPath, SHELL_BOB_BACK_TURNS, SHELL_OPEN_TURNS, SHELL_REST_TURNS, SHELL_RETRACT_TURNS } from './mark';
 
-// The wirl is a snail with its shell wound up tight. The shell and the body are
-// one line of fixed length, so everything is driven by one number, how many
-// turns the shell has: fewer turns and the spare line comes out the front.
-// Hover and he winds up (pulls his head back, shell tighter), then lurches
-// forward as the air streaks past, then keeps his neck pumping back and forth
-// for as long as you stay, hustling. Leave and he settles back to rest.
+// The wirl is a snail drawn as one line of fixed length: shell, neck, eyes. So
+// everything is driven by one number, how many turns the shell has: fewer
+// turns and the spare line comes out as neck, lifting his head.
+// Hover and he winds up (pulls his head down, shell tighter), then lurches
+// up and off as the air streaks past, then keeps his neck pumping for as long
+// as you stay, hustling. Leave and he settles back to rest.
 const RETRACT_MS = 110;
 const LURCH_MS = 300;
 const SETTLE_MS = 240;
 // One pump: a slightly slower draw back, then a quicker thrust forward.
 const BOB_BACK_MS = 170;
 const BOB_FORWARD_MS = 130;
-const REST_SHELL_LENGTH = pinnedShellLength(SHELL_REST_TURNS);
+const REST_SHELL_LENGTH = shellLength(SHELL_REST_TURNS);
 
 type Segment = { to: number; ms: number; ease: (t: number) => number };
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -48,7 +48,7 @@ const BOB_HZ = [4.6, 5.2];
 const BOB_DAMPING = 0.3;
 const BOB_GAIN = 0.85;
 const BOB_MAX_DEG = 16;
-const STALK_LENGTH = 8.45;
+const STALK_LENGTH = 13.1;
 const BOB_STEP_MS = 4;
 
 function blinkLid(t: number) {
@@ -73,12 +73,14 @@ function canMove() {
 
 export default function Wordmark({ size = 28 }: { size?: number }) {
   const shell = useRef<SVGPathElement>(null);
-  const body = useRef<SVGPathElement>(null);
+  const reach = useRef<SVGPathElement>(null);
   const head = useRef<SVGGElement>(null);
   const turns = useRef(SHELL_REST_TURNS);
   const frame = useRef(0);
-  // Where the head is (in mark units, forward is negative), and a way for the
-  // hover animation to wake the eyes so they can feel it move.
+  // How far the head has travelled (in mark units, out of the shell is
+  // negative), and a way for the hover animation to wake the eyes so they can
+  // feel it move. The eyes treat that travel as sideways, which is not strict
+  // physics for a head that mostly rises, but it is what makes them wobble.
   const headX = useRef(0);
   const wakeEyes = useRef<() => void>(() => {});
 
@@ -272,23 +274,23 @@ export default function Wordmark({ size = 28 }: { size?: number }) {
 
   function draw(value: number) {
     const s = shell.current;
-    const b = body.current;
+    const r = reach.current;
     const h = head.current;
-    if (!s || !b || !h) return;
+    if (!s || !r || !h) return;
     turns.current = value;
-    s.setAttribute('d', pinnedShellPath(value));
+    s.setAttribute('d', shellPath(value));
     wakeEyes.current();
     if (value === SHELL_REST_TURNS) {
       headX.current = 0;
-      b.setAttribute('d', BODY_REST);
+      r.setAttribute('d', neckReach(0));
       h.removeAttribute('transform');
       return;
     }
-    // Every bit of line the shell gives up (or takes back) goes into the body.
-    const dx = headShiftForLength(REST_SHELL_LENGTH - pinnedShellLength(value));
-    headX.current = -dx;
-    b.setAttribute('d', bodyPath(dx));
-    h.setAttribute('transform', `translate(${(-dx).toFixed(2)} 0)`);
+    // Every bit of line the shell gives up (or takes back) goes into the neck.
+    const lift = REST_SHELL_LENGTH - shellLength(value);
+    headX.current = -lift;
+    r.setAttribute('d', neckReach(lift));
+    h.setAttribute('transform', `translate(${(NECK_UP[0] * lift).toFixed(2)} ${(NECK_UP[1] * lift).toFixed(2)})`);
   }
 
   // Runs the segments in order, then repeats `loop` until something else plays.
@@ -358,7 +360,7 @@ export default function Wordmark({ size = 28 }: { size?: number }) {
 
   return (
     <span className="wordmark inline-flex items-center gap-2" onMouseEnter={lurch} onMouseLeave={settle}>
-      <SnailMark size={size} fast className="wordmark-mark" shellRef={shell} bodyRef={body} headRef={head} shellTurns={SHELL_REST_TURNS} />
+      <SnailMark size={size} fast className="wordmark-mark" shellRef={shell} reachRef={reach} headRef={head} />
       <span className="font-display font-bold leading-none tracking-[-0.04em]" style={{ fontSize: Math.round(size * 0.95) }}>wirl</span>
     </span>
   );

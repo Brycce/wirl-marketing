@@ -1,12 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ImageResponse } from 'next/og';
-import { pinnedShellPath, SHELL_REST_TURNS } from '@/components/swirl';
+import { EYE_R, MARK_HEIGHT, MARK_STROKE, MARK_WIDTH, NECK, STALKS, shellPath } from '@/components/mark';
 
 // The social card, drawn to match the page: the hero headline with the agent
 // logos as stickers, and the app on its company link beside it, on a sun disc.
 
-const SHELL = pinnedShellPath(SHELL_REST_TURNS);
+const SHELL = shellPath();
 
 const INK = '#1B2420';
 const CREAM = '#F7F1E4';
@@ -103,15 +103,13 @@ export default async function Image() {
         {/* Left: the mark and the headline */}
         <div style={{ display: 'flex', flexDirection: 'column', padding: '56px 0 0 72px', width: 720 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <svg viewBox="0 0 48 36" width="64" height="48">
-              <g fill="none" stroke={INK} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+            <svg viewBox={`0 0 ${MARK_WIDTH} ${MARK_HEIGHT}`} width="49" height="48">
+              <g fill="none" stroke={INK} strokeWidth={MARK_STROKE} strokeLinecap="round" strokeLinejoin="round">
                 <path d={SHELL} />
-                <path d="M34.17 29.31 C 27 31.8, 15 33.2, 9 30.2 C 4.6 28, 4.2 23.4, 8.2 22.2" />
-                <path d="M8.6 22.4 L5.6 15.2" />
-                <path d="M9.6 22.4 L10.6 14.6" />
+                <path d={NECK} />
+                {STALKS.map((s) => <path key={s.d} d={s.d} />)}
               </g>
-              <circle cx="5.4" cy="14.6" r="2.1" fill={INK} />
-              <circle cx="10.8" cy="14" r="2.1" fill={INK} />
+              {STALKS.map((s) => <circle key={s.d} cx={s.eye[0]} cy={s.eye[1]} r={EYE_R} fill={INK} />)}
             </svg>
             <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: -1.8, lineHeight: 1 }}>wirl</div>
           </div>
