@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { copy } from '@/components/copy';
 import "./globals.css";
 
 const SITE = 'https://wirl.dev';
@@ -25,12 +26,12 @@ export const metadata: Metadata = {
     url: SITE,
     siteName: 'Wirl',
     locale: 'en_US',
-    title: 'Build internal tools. Deploy them behind your company login.',
+    title: copy.hero_h1,
     description: DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Build internal tools. Deploy them behind your company login.',
+    title: copy.hero_h1,
     description: DESCRIPTION,
   },
 };
