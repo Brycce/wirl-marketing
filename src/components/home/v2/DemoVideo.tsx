@@ -25,11 +25,11 @@ const CSS = `
 `;
 
 const SUMMARY =
-  'A Slack message says three renewal emails are drafted; one is opened on its review page and sent from Gmail. One chat with Claude built that. ' +
-  'In Claude Code, the person asks for a job that runs every weekday at 8, finds renewals closing in 30 days in HubSpot, drafts an email to each account and posts the drafts to Slack. ' +
-  'Claude writes it, deploys it with wirl, and asks them to sign in to HubSpot, Slack and Gmail. Built into every wirl: a database, schedules, AI models with no API key, and company sign-in. ' +
-  'It connects to the apps a team already uses; on its connections page each app is signed in once, with OAuth handled. Other wirls follow: a time-off calendar, an invoice chaser, a standup bot. ' +
-  'They ask Claude to share it with a teammate, who signs in with her company account and sees her own drafts. IT sees every connection and every call. ' +
+  'It opens: Build what your team needs. In Claude Code, a person asks for a job that runs every weekday at 8, finds HubSpot renewals closing in 30 days, drafts an email for each and posts them to Slack. ' +
+  'Claude writes the code, sets the schedule and deploys it to Wirl. Connect it to the apps you use: on the wirl\'s connections page they sign in to HubSpot, Slack and Gmail. ' +
+  'Then it runs on its own: a Slack message says three renewal emails are drafted, and one is opened on its review page and sent from Gmail. ' +
+  'Built into every wirl: AI, a database, schedules and sign-in. They ask Claude to share it with a teammate, who signs in with her company account and sees only her own drafts. ' +
+  'IT sees every connection and every call. Other requests follow: a time-off calendar, a standup bot, an invoice approval form. ' +
   'It ends: Build what your team needs. Deploy it with Wirl.';
 
 export default function DemoVideo() {
@@ -69,7 +69,7 @@ export default function DemoVideo() {
         playsInline
         preload="metadata"
         poster="/video/wirl-demo-desktop-poster.jpg"
-        aria-label="How Wirl works, in a 32-second video"
+        aria-label="How Wirl works, in a 75-second video"
         aria-describedby="demo-summary"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
