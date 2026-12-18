@@ -10,7 +10,7 @@ import { tb } from '../copy';
 import { GlobalDefs, K } from '../kit';
 import Connect from '../Connect';
 import MessStickers from '../scenes/Mess';
-import { SigninScene, OnlyScene, KeysScene, RollbackScene, ShareScene } from '../scenes/Features';
+import { SigninScene, OnlyScene, KeysScene, RollbackScene, ShareScene, AgentsScene } from '../scenes/Features';
 import { AdminTable, LogCard } from '../scenes/Admin';
 import { APPS, AppStickerArt } from '../scenes/Small';
 import { Headline, Keep, Split, Slab, faqJsonLd } from '../Page';
@@ -105,6 +105,22 @@ export default function PageV2({ h1 = tb.hero_h1, line = HERO_LINE, art, wide = 
         {/* What every tool comes with: the parts to build with, before the
             slabs below go deep on sign-in and keys */}
         <ComesWith />
+
+        <Slab id="agents" tone="bg-sun">
+          <Split
+            text={
+              <>
+                <h2 className="tb-h2"><Keep text={tb.managed_h2} /></h2>
+                <p className="tb-lede">{tb.managed_p}</p>
+                <ul className="tb-list" style={{ ['--dot' as string]: K.green }}>
+                  {tb.managed_bullets.map((b) => <li key={b}>{b}</li>)}
+                </ul>
+                <p className="tb-lede tb-small"><a href="https://docs.wirl.dev/agents" style={{ fontWeight: 700, textDecoration: "underline" }}>{tb.managed_more} →</a></p>
+              </>
+            }
+            art={<AgentsScene />}
+          />
+        </Slab>
 
         <Slab id="signin" tone="bg-blush">
           <Split

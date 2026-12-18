@@ -318,3 +318,33 @@ export function ShareScene() {
     </>
   );
 }
+
+/* ---------- Agents: a Slack thread where an agent did the job and asks before one step ---------- */
+export function AgentsScene() {
+  return (
+    <svg viewBox="0 0 560 420" className="tb-art" role="img" aria-label="A Slack thread. Priya asks @triage to sort this morning's requests. The triage agent answers that it sorted 14 and 3 need a person, then asks before closing ticket 482 and links to its page to approve or refuse. A chip says the run took 6 turns and 9 credits." strokeLinecap="round" strokeLinejoin="round">
+      <CastShadow x={14} y={14} w={520} h={384} r={16} dx={14} dy={16} light />
+      <Win x={14} y={14} w={520} h={384} bar={K.lilac} barH={42}>
+        <text x={90} y={42} fontSize={18} fontWeight={800} fill={K.ink}># support</text>
+        {/* Priya asks */}
+        <Avatar who="priya" x={52} y={88} r={18} />
+        <text x={82} y={84} fontSize={17} fontWeight={800} fill={K.ink}>Priya</text>
+        <text x={82} y={106} fontSize={17} fill={K.ink}><tspan fill="#4B5FD1" fontWeight={700}>@triage</tspan> sort this morning&apos;s requests</text>
+        {/* The agent answers in the thread */}
+        <rect x={34} y={134} width={36} height={36} rx={10} fill={K.sun} stroke={K.ink} strokeWidth={2.5} />
+        <text x={52} y={158} fontSize={18} fontWeight={900} fill={K.ink} textAnchor="middle">T</text>
+        <text x={82} y={150} fontSize={17} fontWeight={800} fill={K.ink}>Triage <tspan fontSize={15} fontWeight={700} fill={MUTED}>agent</tspan></text>
+        <text x={82} y={174} fontSize={17} fill={K.ink}>Sorted 14 requests. 11 answered,</text>
+        <text x={82} y={196} fontSize={17} fill={K.ink}>3 need a person (tagged in the sheet).</text>
+        {/* It asks before a step marked ask */}
+        <rect x={82} y={214} width={430} height={124} rx={14} fill={K.wash} stroke={K.ink} strokeWidth={2.5} />
+        <text x={100} y={244} fontSize={17} fill={K.ink}>Before I go on I&apos;d like to call</text>
+        <text className="mono" x={100} y={270} fontSize={17} fontWeight={700} fill={K.ink}>close_ticket #482</text>
+        <text x={100} y={300} fontSize={17} fill={K.ink}>Approve or refuse it on my page:</text>
+        <LinkBar x={100} y={308} w={250} h={22} text="acme--triage.wirl.run" size={15} />
+        <rect x={82} y={350} width={186} height={30} rx={15} fill={K.paper} stroke={K.ink} strokeWidth={2} />
+        <text x={175} y={371} fontSize={16} fill={MUTED} textAnchor="middle" fontWeight={700}>6 turns · 9 credits</text>
+      </Win>
+    </svg>
+  );
+}
