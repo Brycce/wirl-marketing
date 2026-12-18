@@ -46,6 +46,15 @@ export const tb = {
   // The card title has no full stop because the tiles don't take one; as an h2 it
   // sits beside ten headings that all end in one, so it gets the stop here.
   rollback_h2: `${copy.builtin_cards[3].title}.`, // Bad deploys undo themselves
+  managed_h2: 'Agents, run for you.',
+  managed_p: 'Write the instructions, pick the tools, and Wirl runs the agent: when someone hands it a task, on a schedule, or when it is mentioned in Slack. It works on any model and stops at the budget you set.',
+  managed_bullets: [
+    'Memory that carries over from one run to the next.',
+    'Asks a person before any step you mark, and waits for the answer.',
+    'Calls your connections without ever holding a key.',
+    'Its own Slack bot, added in one click.',
+  ],
+  managed_more: 'How agents work',
   rollback_p: 'A deploy that fails in its first half hour goes back to the last healthy version, and the log says so.',
 
   share_h2: copy.share_h2,
