@@ -13,7 +13,7 @@ import { SiteNav, SiteFoot, SignUpButton, SIGN_IN } from './Chrome';
 const CONTACT = 'support@wirl.dev';
 
 const H1 = 'One price for the whole team.';
-const LEDE = 'Pro is $250 a month for your workspace, however many people build and view. Usage past the included credits is billed at a cent a credit.';
+const LEDE = 'Pro is $250 a month for your workspace, however many people join. It comes with 20,000 AI credits a month, then $0.01 per additional credit.';
 
 type Plan = { id: string; name: string; band: string; price: string; per: string; blurb: string; points: string[]; cta: 'signup' | 'contact'; note: string };
 const PLANS: Plan[] = [
@@ -23,20 +23,19 @@ const PLANS: Plan[] = [
     points: [
       'Unlimited builders and viewers',
       '3 tools',
-      '500 credits a month for AI',
+      '500 AI credits a month',
       'Schedules as often as every 15 minutes',
       'Rollback for 7 days, logs for 24 hours',
     ],
     cta: 'signup', note: 'No card needed.',
   },
   {
-    id: 'pro', name: 'Pro', band: 'sun', price: '$250', per: 'a month, plus usage',
+    id: 'pro', name: 'Pro', band: 'sun', price: '$250', per: 'a month',
     blurb: 'For a team that runs on the tools it builds.',
     points: [
       'Unlimited builders, viewers and tools',
-      '20,000 credits a month for the workspace',
-      'Usage past the credits at a cent a credit',
-      'Schedules as often as every minute',
+      '20,000 AI credits a month, then $0.01 per additional credit',
+      'Schedules at any pace',
       'Rollback for 30 days, logs for 3 days',
       'Email support',
     ],
@@ -57,29 +56,29 @@ const PLANS: Plan[] = [
 const EVERY_PLAN = 'On every plan: viewers are free and unlimited, you can deploy as often as you like, and AI on your own key is never billed.';
 
 const SMALL_PRINT: { q: string; a: string }[] = [
-  { q: 'Do more builders cost more?', a: 'No. Pro is one price for the workspace. Everyone can build and everyone can view, and the bill only moves with usage past the included credits.' },
-  { q: 'How does the free month work?', a: 'Every new workspace gets its first 30 days of Pro free, with no card. During that month AI on Wirl\'s key stops at 5,000 credits. There is one free month per company domain. When it ends you are on Free unless you choose Pro, and nothing you built stops running.' },
-  { q: 'What is a credit?', a: 'One cent. Credits pay for AI model calls made on Wirl\'s key, at OpenRouter\'s price plus 35 percent. They are one pool for the whole workspace and do not carry over to the next month.' },
-  { q: 'What happens when the credits run out?', a: 'On Free, AI calls on Wirl\'s key stop until the next month. On Pro they carry on, and what goes past the credits is billed at a cent a credit on the next invoice. An admin can set a monthly cap. Your tools keep running either way.' },
+  { q: 'Do more builders cost more?', a: 'No. Pro is one price for the workspace. Everyone can build and everyone can view, and the bill only moves if you use more than the included AI credits.' },
+  { q: 'How does the free month work?', a: 'Every new workspace gets its first 30 days of Pro free, with no card. During that month AI on Wirl\'s key stops at 5,000 AI credits. There is one free month per company domain. When it ends you are on Free unless you choose Pro, and nothing you built stops running.' },
+  { q: 'What is an AI credit?', a: 'One cent. AI credits pay for AI model calls made on Wirl\'s key, at OpenRouter\'s price plus 35 percent. They are one pool for the whole workspace and do not carry over to the next month.' },
+  { q: 'What happens when the AI credits run out?', a: 'On Free, AI calls on Wirl\'s key stop until the next month. On Pro they carry on, and each additional credit is $0.01 on the next invoice. The extra stops at $200 a month unless an admin changes that. Your tools keep running either way.' },
   { q: 'What happens at the fourth tool?', a: 'Free covers three tools in a workspace, shared or private. A fourth is refused until you delete one or move to Pro. The three you have keep running.' },
 ];
 
 // The table of docs.wirl.dev/pricing, with one difference decided on 2026-12-10: Free counts every tool,
 // shared or private, so the docs' two rows (shared tools, private tools) are one row here.
 const ROWS: [string, string, string, string][] = [
-  ['Price', '$0', '$250 a month, plus usage past the credits', 'Custom, agreed per customer'],
+  ['Price', '$0', '$250 a month', 'Custom, agreed per customer'],
   ['Builders', 'Unlimited', 'Unlimited', 'Per contract'],
   ['Viewers', 'Free, unlimited', 'Free, unlimited', 'Free, unlimited'],
   ['Tools', '3', 'Unlimited', 'Unlimited'],
   ['Deploys', 'Unlimited', 'Unlimited', 'Unlimited'],
-  ['Credits each month', '500 for the workspace', '20,000 for the workspace', 'Per contract'],
-  ['AI on Wirl\'s key', 'From credits, then it stops', 'From credits, then pay as you go at the same rate', 'Per contract'],
+  ['AI credits', '500 a month, then AI stops until the next month', '20,000 a month, then $0.01 per additional credit', 'Per contract'],
+  ['AI on Wirl\'s key', 'From AI credits', 'From AI credits', 'Per contract'],
   ['AI on your own key', 'Never billed', 'Never billed', 'Never billed'],
-  ['Schedules', 'Every 15 minutes at most', 'Every minute', 'Every minute'],
+  ['Schedules', 'Every 15 minutes at most', 'At any pace, down to every minute', 'At any pace, down to every minute'],
   ['Rollback', 'Versions from the last 7 days, never fewer than 3', '30 days, the last 10 versions at most', 'Per contract'],
   ['Logs', 'Last 24 hours', 'Last 3 days', 'Export, per contract'],
   ['Support', 'Docs', 'Email', 'Named contact, SLA'],
-  ['First month', 'Always free', 'Free, no card; AI stops at 5,000 credits', 'Per contract'],
+  ['First month', 'Always free', 'Free, no card; AI stops at 5,000 AI credits', 'Per contract'],
 ];
 
 const PP_CSS = `
