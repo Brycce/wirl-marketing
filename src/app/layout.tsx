@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { copy } from '@/components/copy';
 import "./globals.css";
 
-const SITE = 'https://wirl.dev';
+// The address the site answers on: wirl.dev redirects here, and Google will not index a page that names a redirect as its main address.
+const SITE = 'https://www.wirl.dev';
 const TITLE = 'Wirl: deploy internal tools behind your company login';
 const DESCRIPTION =
   'Wirl hosts the internal tools your team builds. Deploy from your coding agent, and the app is live at a link only people at your company can open. Admins see every app, who built it, what it connects to, and who can open it.';
