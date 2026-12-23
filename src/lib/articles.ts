@@ -19,8 +19,9 @@ export type Article = {
   updated_at: string;
 };
 
-export async function articles(): Promise<Article[]> {
-  const response = await fetch(SOURCE, { next: { revalidate: 300 } });
+/** The published articles: up to five minutes old, or read now when `fresh`. */
+export async function articles({ fresh = false } = {}): Promise<Article[]> {
+  const response = await fetch(SOURCE, fresh ? { cache: 'no-store' } : { next: { revalidate: 300 } });
   if (!response.ok) throw new Error(`The article list answered ${response.status}`);
   return ((await response.json()) as { articles: Article[] }).articles;
 }
