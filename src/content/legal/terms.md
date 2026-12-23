@@ -87,7 +87,7 @@ Do not use wirl to:
 
 **Starting Pro.** Only an owner of an organisation can start Pro. By starting it, you confirm that you may commit the organisation to paying. You agree that the payment method you give is charged each month, ahead for the month to come, until Pro is cancelled.
 
-**AI credits.** Your plan includes AI credits each month, for calls to AI models made on wirl's key. Unused credits do not carry over. On Free, and during the free month, those calls stop when the credits run out. On Pro they continue, and each additional credit is charged after the month it was used in, at the price on the pricing page. Additional credits stop at a monthly limit, which your organisation's admins can raise, lower to nothing or remove. Calls already under way when a limit is reached are finished and counted.
+**AI credits.** Your plan includes AI credits each month, for calls to AI models made on wirl's key. Unused credits do not carry over. On Free, and during the free month, those calls stop when the credits run out. On Pro they continue, and each additional credit is charged after the month it was used in, at the price on the pricing page. Additional credits stop at the monthly limit on the pricing page. Your organisation's admins can remove that limit, or turn additional credits off. Calls already under way when a limit is reached are finished and counted.
 
 **Who takes the payment.** Stripe takes payments for us. When the checkout or the receipt says "Sold through Link", Stripe sells you the subscription on our behalf, as the merchant of record, under its Link brand. Stripe's own terms then also apply to the payment, and your card statement shows LINK.COM and our name. We never see or store your full card number.
 
