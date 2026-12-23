@@ -20,11 +20,12 @@ For your account and our own records, we decide what is kept and why. The apps y
 
 ### Your account
 
-You sign in with Google. We ask Google for the `openid`, `email` and `profile` permissions. We do not ask for your mail, calendar, contacts or files.
+You sign in with Google or with a Microsoft work account. We ask either one for the `openid`, `email` and `profile` permissions. We do not ask for your mail, calendar, contacts or files.
 
 - **What we keep from Google:** your email address, your name, and Google's identifier for your account. Google may also send a profile picture link and a language. We do not keep them. We use Google's access token once, to read these details, and do not store it.
-- **Unverified addresses:** if Google says your email address is not verified, we refuse the sign-in.
-- **Your company domain:** if you sign in with a Google Workspace account, Google tells us the company domain it has verified. We use it to put you in your company's organisation on wirl, and we store it on that organisation and on the activity record's entry for each sign-in.
+- **What we keep from Microsoft:** your email address, your name, and Microsoft's identifiers for your account and your company's directory. We do not keep the tokens Microsoft sends to sign you in.
+- **Unverified addresses:** if Google says your email address is not verified, or Microsoft does not say your company has verified its domain, we refuse the sign-in.
+- **Your company domain:** if you sign in with a Google Workspace account, Google tells us the company domain it has verified. If you sign in with a Microsoft work account, the domain is the one in your email address, which Microsoft confirms your company has verified. We use it to put you in your company's organisation on wirl, and we store it on that organisation and on the activity record's entry for each sign-in.
 - **Your own organisation:** if you sign in without a company domain, your organisation is named after you, and its address is made from the part of your email address before the @. That address starts the address of each of your apps there, so anyone with an app's link sees it.
 - **Your job, if you tell us:** we ask once what you do (for example engineering or finance). Answering is optional. Your colleagues and your organisation's admins cannot see your answer, and it is never sent to an app. We look only at totals.
 
@@ -148,7 +149,8 @@ wirl sets these cookies. None of them is for advertising or analytics.
 | Cookie | Set on | What it does | How long |
 |---|---|---|---|
 | `__Host-wirl_session` | app.wirl.dev | Keeps you signed in | 14 days |
-| `wirl_oauth_state` | app.wirl.dev | Ties a Google sign-in to the browser that started it | 10 minutes, removed when the sign-in finishes |
+| `__Host-wirl_oauth_state` | app.wirl.dev | Ties a sign-in with Google or Microsoft to the browser that started it | 10 minutes, removed when the sign-in finishes |
+| `__Host-wirl_link` | app.wirl.dev | Set when you sign in a second way at an address that already has an account. Connects the two once you sign in the first way | 10 minutes, removed when the two are connected |
 | `__Host-wirl_grant` | each app's address | Shows that you may open that app | 12 minutes, or 24 minutes when it can be renewed. A visit renews for at most 14 days after the sign-in that began it |
 | `__Host-wirl_handshake` | each app's address | Holds a sign-in that is under way | 10 minutes |
 | `__Host-wirl_badge` | each app's address | Remembers that you hid the wirl badge | Until you close the browser |
@@ -182,6 +184,7 @@ Wherever you live, you can ask to see, correct or delete what we hold about you,
 | Provider | What it does for wirl | Where |
 |---|---|---|
 | Google | Signs you in. Serves the fonts on www.wirl.dev | Google's network |
+| Microsoft | Signs you in, if you use a Microsoft work account | Microsoft's network |
 | Cloudflare | Runs every app, the gate and flows, and carries all traffic to wirl.run. Stores each app's code, database, previews, flow runs and logs | Cloudflare's worldwide network. Cloudflare chooses where to place each app's database; wirl sets no location |
 | Railway | Hosts app.wirl.dev: the dashboard, the API and the hosted MCP server. Apps' outgoing calls pass through it, so it can attach keys | United States (US West, California) |
 | Neon | Hosts wirl's own database: accounts, organisations, the activity record, encrypted keys, run records | United States (AWS us-west-2, Oregon) |
@@ -202,7 +205,7 @@ A cleanup job runs every six hours. So "after 30 days" means within about six ho
 
 | What | How long |
 |---|---|
-| Your account: email address, name, Google id, job answer | Until you ask us to delete it. Nothing deletes an account automatically |
+| Your account: email address, name, Google or Microsoft id, job answer | Until you ask us to delete it. Nothing deletes an account automatically |
 | Your membership of an organisation | Until you leave or are removed. In a company-domain organisation, the record that you left or were removed stays until an owner or admin adds you back |
 | An organisation | Nothing deletes an organisation automatically |
 | A deleted app | Its address stops answering at once, its schedules stop, and its unfinished runs are cancelled. Its code, database, previews and address are kept for 30 days, so it can be restored, then removed for good |
@@ -247,7 +250,7 @@ You can do these yourself:
 
 Write to us at bryce@oimo.tech, from the address you sign in with, to:
 
-- **Delete your account.** There is no button for this yet, so we do it by hand. Before you ask, delete or hand over the apps you own, and cancel any paid plan you no longer want. Payment records stay where the law requires us or Stripe to keep them. We delete your email address, name, Google id and job answer, your tokens, your memberships and the invitations sent to your address, and we rename your personal organisation. Its address, made from the part of your email address before the @, stays taken, as every organisation's and app's address does. Records that refer to your account only by an internal id, such as which versions you deployed and entries in the activity record, are kept for the times above; the entries for sign-ins from a terminal or an agent also keep the computer's name. What apps stored about you is in their own databases: ask the people who run them.
+- **Delete your account.** There is no button for this yet, so we do it by hand. Before you ask, delete or hand over the apps you own, and cancel any paid plan you no longer want. Payment records stay where the law requires us or Stripe to keep them. We delete your email address, name, Google or Microsoft id and job answer, your tokens, your memberships and the invitations sent to your address, and we rename your personal organisation. Its address, made from the part of your email address before the @, stays taken, as every organisation's and app's address does. Records that refer to your account only by an internal id, such as which versions you deployed and entries in the activity record, are kept for the times above; the entries for sign-ins from a terminal or an agent also keep the computer's name. What apps stored about you is in their own databases: ask the people who run them.
 - **Get a copy of what we hold about you.**
 
 No tool exports an app's database yet. The app's own code can read its rows and return them.

@@ -30,7 +30,7 @@ The service has limits. The current list is on the Limits page at docs.wirl.dev.
 
 ## 3. Accounts
 
-You sign in with a Google account. You must be at least 16. wirl is a tool for work.
+You sign in with a Google account or a Microsoft work account. You must be at least 16. wirl is a tool for work.
 
 You are responsible for what is done with your account, and with every token you create or approve, including tokens you give to coding agents. Revoke a token as soon as you stop trusting whatever holds it.
 
@@ -38,7 +38,7 @@ You are responsible for what is done with your account, and with every token you
 
 Every account belongs to at least one organisation. Apps, connections and members belong to an organisation.
 
-- **Company domains.** If you sign in with a Google Workspace account, wirl puts you in the organisation for your company's verified email domain. The first person from that domain to sign in becomes its owner. Everyone who signs in from the domain after them joins it, as a member, or as an admin if an invitation waiting for them says so.
+- **Company domains.** If you sign in with a Google Workspace account or a Microsoft work account, wirl puts you in the organisation for your company's verified email domain. The first person from that domain to sign in becomes its owner. Everyone who signs in from the domain after them joins it, as a member, or as an admin if an invitation waiting for them says so.
 - **Who controls access.** An organisation's owners and admins add and remove members and change their roles. They also count as an owner of every app in the organisation: they can open, deploy, share, hand over and delete any of them. A person an owner or admin removes does not rejoin by signing in again.
 - **Personal organisations.** A Google account without a company domain gets an organisation of its own.
 - **What is visible.** A new app in a company-domain organisation starts visible to everyone in that organisation. A new app anywhere else starts private. Only a person, on the app's Access page, can make an app public.
