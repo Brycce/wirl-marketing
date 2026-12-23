@@ -1,0 +1,28 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import LegalPage from '@/components/home/v2/LegalPage';
+import { articles, day } from '@/lib/articles';
+
+export const revalidate = 300;
+
+export const metadata: Metadata = {
+  title: 'Blog',
+  description: 'Guides to hosting, sharing and securing internal tools built with AI coding agents.',
+  alternates: { canonical: '/blog' },
+};
+
+export default async function Page() {
+  const list = await articles();
+  return (
+    <LegalPage markdown="# Blog">
+      {list.length === 0 && <p>No articles yet.</p>}
+      {list.map((a) => (
+        <section key={a.slug}>
+          <h2><Link href={`/blog/${a.slug}`}>{a.title}</Link></h2>
+          <p>{a.description}</p>
+          <p className="when">{day(a.first_at)}</p>
+        </section>
+      ))}
+    </LegalPage>
+  );
+}

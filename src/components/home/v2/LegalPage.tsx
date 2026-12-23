@@ -1,9 +1,10 @@
-// A legal page (terms, privacy): the site's nav and footer around a Markdown
-// document rendered as prose. Headings, lists, tables, inline code and links
+// A text page (terms, privacy, the blog): the site's nav and footer around a Markdown
+// document rendered as prose, with whatever a page puts above and below it. Headings, lists, tables, inline code and links
 // come through as written; tables scroll sideways on a phone instead of
 // breaking the layout. Colours follow the page's theme variables, so night
 // mode works.
 
+import type { ReactNode } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { CSS } from '../css';
@@ -18,6 +19,7 @@ const LEGAL_CSS = `
 .tbx .legal p, .tbx .legal li { font-size: 17px; line-height: 1.6; }
 .tbx .legal p { margin-top: 16px; }
 .tbx .legal h1 + p { margin-top: 20px; }
+.tbx .legal p.when { margin-top: 10px; font-size: 15px; color: var(--muted); }
 .tbx .legal ul, .tbx .legal ol { margin-top: 14px; padding-left: 24px; display: grid; gap: 8px; }
 .tbx .legal ul { list-style: disc; }
 .tbx .legal ol { list-style: decimal; }
@@ -38,7 +40,7 @@ const LEGAL_CSS = `
 }
 `;
 
-export default function LegalPage({ markdown }: { markdown: string }) {
+export default function LegalPage({ markdown, head, children }: { markdown: string; head?: ReactNode; children?: ReactNode }) {
   return (
     <div className="tbx">
       <style href="tbx" precedence="default">{CSS}</style>
@@ -49,6 +51,7 @@ export default function LegalPage({ markdown }: { markdown: string }) {
 
       <main className="wrap">
         <article className="legal">
+          {head}
           <Markdown
             remarkPlugins={[remarkGfm]}
             components={{
@@ -57,6 +60,7 @@ export default function LegalPage({ markdown }: { markdown: string }) {
           >
             {markdown}
           </Markdown>
+          {children}
         </article>
       </main>
 

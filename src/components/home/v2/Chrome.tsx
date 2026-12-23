@@ -42,6 +42,7 @@ export function SiteFoot() {
         <div className="tb-foot-links">
           <a href="https://docs.wirl.dev">Docs</a>
           <Link href="/pricing">Pricing</Link>
+          <Link href="/blog">Blog</Link>
           <a href={SIGN_IN}>Sign in</a>
           <Link href="/terms">Terms</Link>
           <Link href="/privacy">Privacy</Link>
