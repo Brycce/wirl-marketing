@@ -18,6 +18,7 @@ import HowItWorks, { type Example } from './HowItWorks';
 import WhatItIs from './WhatItIs';
 import ComesWith from './ComesWith';
 import AgentStickers from './AgentStickers';
+import Reel from './Reel';
 import { SiteNav, SiteFoot, SignUpButton } from './Chrome';
 
 // The hero's line under the headline. The headline says what Wirl is, so the
@@ -76,6 +77,8 @@ export default function PageV2({ h1 = tb.hero_h1, line = HERO_LINE, art, wide = 
             <Connect after={tb.connect_after} compact signUpFirst />
           </div>
         </header>
+
+        <Reel />
 
         <HowItWorks example={example} />
 
