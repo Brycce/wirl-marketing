@@ -4,8 +4,6 @@ import Link from 'next/link';
 import LegalPage from '@/components/home/v2/LegalPage';
 import { articles, cover, day, IMAGE } from '@/lib/articles';
 
-export const revalidate = 300;
-
 export const metadata: Metadata = {
   title: 'Blog',
   description: 'Guides to hosting, sharing and securing internal tools built with AI coding agents.',
