@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import LegalPage from '@/components/home/v2/LegalPage';
-import { articles, day, SITE } from '@/lib/articles';
+import { articles, cover, day, IMAGE, SITE } from '@/lib/articles';
 
 export const revalidate = 300;
 
@@ -17,24 +17,31 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { slug, title, description, first_at, updated_at } = await find(props);
+  const article = await find(props);
+  const { slug, title, description, first_at, updated_at } = article;
+  const picture = cover(article);
+  // Naming any openGraph field drops the site's own card, so it is named again for an article with no image.
+  const images = [picture ? { url: picture.src, alt: picture.alt, ...IMAGE } : '/opengraph-image'];
   const url = `/blog/${slug}`;
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'article', url, title, description, publishedTime: first_at, modifiedTime: updated_at },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { type: 'article', url, title, description, publishedTime: first_at, modifiedTime: updated_at, images },
+    twitter: { card: 'summary_large_image', title, description, images },
   };
 }
 
 export default async function Page(props: Props) {
-  const { slug, title, description, body, first_at, updated_at } = await find(props);
+  const article = await find(props);
+  const { slug, title, description, body, first_at, updated_at } = article;
+  const picture = cover(article);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: title,
     description,
+    ...(picture && { image: `${SITE}${picture.src}` }),
     datePublished: first_at,
     dateModified: updated_at,
     mainEntityOfPage: `${SITE}/blog/${slug}`,
