@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 9 December 2026
+Last updated: 23 December 2026
 
 ## Who we are
 
@@ -61,6 +61,25 @@ For each app, we store:
 - We decrypt keys only inside wirl's own server, while it handles an outgoing call from an app they are granted to, and we attach a key only to a call to a host its connection allows. A webhook signing secret is decrypted only to check the signature on a request sent to your app.
 - After you enter a key, no app, agent or person is shown it again. Listings say only whether a key is set.
 
+### Payments
+
+If an organisation moves to a paid plan, Stripe takes the payment.
+
+- **What you give Stripe:** your payment method, name, billing address and, if you add one, your tax number. You enter them on Stripe's own page.
+- **What we send Stripe:** the email address of the owner who starts the plan, the organisation's address name and its wirl id, and each month the amount owed for additional AI credits.
+- **What we store:** Stripe's ids for the organisation and its subscription, the subscription's status and dates, what we reported to Stripe, and each change of plan with who or what made it.
+- **What we can see at Stripe:** the billing details, the invoices, and the type and last four digits of the card. We show the card's type, its last four digits and the newest invoices on the organisation's Billing page. We never receive the full card number.
+
+When a purchase is marked "Sold through Link", Stripe is the seller and also handles your details for its own purposes, under [Stripe's privacy policy](https://stripe.com/privacy).
+
+We also keep a note of which company domain, or which person where there is no company domain, has had a free month.
+
+### Calls to AI models
+
+An app can call AI models through wirl. When a call uses wirl's own key, we send it to OpenRouter, which passes it to the company that runs the model. The call contains whatever the app puts in it. When a call uses a key your organisation added, it goes to the service that key is for.
+
+To count AI credits, we record each call's service, model, number of tokens, cost and status, when it was made, and the app that made it. That record holds nothing of what was asked or answered.
+
 ### The activity record
 
 We record actions taken in wirl, each with who did it and when. Among them:
@@ -72,6 +91,7 @@ We record actions taken in wirl, each with who did it and when. Among them:
 - tokens issued or revoked, and sign-ins
 - previews put up, deleted or expired
 - flow runs started, cancelled or failed
+- checkouts started, and billing emails sent
 - **opening an app:** who opened which app, or tried and was turned away, and when. A page left open is recorded once a day.
 - **outgoing calls:** when an app calls another service through wirl, we record the connection, the method, the host, the status, whether wirl let the call through, which version of the app made it, and which visitor it was for. For a call made by a flow step, we also record the path, without its query string. We never record the body or headers of a call, or the key. If a service takes its key in the path itself, as a webhook address does, that path is recorded.
 
@@ -80,7 +100,7 @@ The activity record does not include your IP address or your browser. Admins of 
 ### What apps are told about the people who open them
 
 - **On every request**, wirl tells the app the visitor's wirl id, email address, name and role, and the visitor's IP address, alongside what the visitor's browser itself sends, such as its user agent. Someone who opens a preview's visit link is signed in to that preview as the person who made the link, and the app is told that person's details. An app can store what it is told. What it then does with that is up to the people who built it and their company. For a visitor who is not signed in to a public app, the identity is sent empty.
-- **The app's log.** People who can deploy an app can read its log for the last 7 days. For each request it shows when it came, the method, the path, who made it, the status, and the version that answered. They can also read the app's outgoing calls for the last 7 days: when, the method, the host, the connection and the status, and for a flow step its run and path.
+- **The app's log.** People who can deploy an app can read its log, as far back as the organisation's plan allows and at most 7 days. For each request it shows when it came, the method, the path, who made it, the status, and the version that answered. They can also read the app's outgoing calls for the last 7 days: when, the method, the host, the connection and the status, and for a flow step its run and path.
 - **Cloudflare's record of each request** to an app is kept for 7 days. It includes the full address requested, with its query string, and the request's headers, which carry the visitor's identity and IP address. wirl's operators can read it.
 - **Organisation admins** can read the organisation's whole activity record, including who opened which app and each app's outgoing calls.
 - **Colleagues** in your organisation see your name and email address on things you do there, such as apps you own and shares you make.
@@ -88,16 +108,18 @@ The activity record does not include your IP address or your browser. Admins of 
 
 ### Email
 
-wirl sends these emails automatically, and no others:
+wirl sends emails automatically. Among them:
 
 - an invitation, to an address with no wirl account that someone gave access to an app or invited to an organisation
 - a notice to an app's owner that wirl put an earlier version back
 - an alert to an app's owner that the app has been failing
 - a notice to an app's owner that a flow run failed
 - a notice to an app's owner that the app's flow runs are paused for the rest of the day
+- to an organisation's owners: that a free month is about to end or has ended, that most or all of the month's AI credits are used, and that a paid plan has ended
+- to an app's owner and the organisation's admins: that the app has reached a limit on AI
 - a note to our founder when someone joins the waitlist on www.wirl.dev, with the address they gave
 
-The messages are plain text. Resend delivers them. Messages to an app's owner go only to an owner who is still a member of the app's organisation.
+The messages are plain text. Resend delivers them. Stripe sends its own emails about payments, such as receipts and invoices. Messages to an app's owner go only to an owner who is still a member of the app's organisation.
 
 When someone invites an email address that has no wirl account, we store that address, the role, and who invited them. We limit the invitation emails one address receives to 5 a day.
 
@@ -136,6 +158,7 @@ These cookies are sent only over HTTPS. An app you open may set cookies of its o
 ## Why we use it
 
 - **To run the service:** to sign you in, put you in the right organisation, decide who may open each app, run apps, attach keys to their calls, and send the emails above.
+- **To charge for paid plans:** to take payment, count AI credits, and answer questions about a bill.
 - **To keep the service safe and to answer "what happened?":** the activity record and the request logs.
 - **To understand how wirl is used:** the weekly totals and the job answer.
 
@@ -163,6 +186,8 @@ Wherever you live, you can ask to see, correct or delete what we hold about you,
 | Railway | Hosts app.wirl.dev: the dashboard, the API and the hosted MCP server. Apps' outgoing calls pass through it, so it can attach keys | United States (US West, California) |
 | Neon | Hosts wirl's own database: accounts, organisations, the activity record, encrypted keys, run records | United States (AWS us-west-2, Oregon) |
 | Resend | Sends wirl's email, including the note to our founder when someone joins the waitlist | United States, according to Resend |
+| Stripe | Takes payments for paid plans, sends receipts and invoices, and works out tax | Stripe's network |
+| OpenRouter | Passes AI model calls made on wirl's key to the company that runs the model | OpenRouter's network, and that of the company that runs the model |
 | Vercel | Hosts www.wirl.dev and docs.wirl.dev | Vercel's network |
 
 Apart from what this page describes (what apps and the people who build them are told, what colleagues and admins see, what an invitation says, and the keys your apps send to the services they call), we share data only with these providers, and when the law requires it.
@@ -182,7 +207,7 @@ A cleanup job runs every six hours. So "after 30 days" means within about six ho
 | An organisation | Nothing deletes an organisation automatically |
 | A deleted app | Its address stops answering at once, its schedules stop, and its unfinished runs are cancelled. Its code, database, previews and address are kept for 30 days, so it can be restored, then removed for good |
 | What stays after a deleted app is removed | Its name, which stays taken, its settings and its connection grants; its list of versions, with who deployed each and when; its migration records, who approved each file that needed approval, and the text of any migration file that was waiting for approval; its schedules and their run records; its shares, and open invitations to it with the addresses invited |
-| Older versions of a live app | The newest 10 keep their code. Older versions lose their code and keep their version number and history |
+| Older versions of a live app | As long as the organisation's plan keeps them, which our [pricing page](https://www.wirl.dev/pricing) lists. After that they lose their code and keep their version number and history |
 | A preview | 14 days after it was last deployed, together with its own database |
 | An app's database | As long as the app exists. Cloudflare also keeps 30 days of its history, so that, with the app owner's agreement, we can put it back to an earlier moment |
 | The activity record, including opens and outgoing calls | 365 days |
@@ -194,6 +219,9 @@ A cleanup job runs every six hours. So "after 30 days" means within about six ho
 | The gate's own lines | 7 days |
 | Request logs and our own log lines at app.wirl.dev | Up to 30 days |
 | Request logs at www.wirl.dev and docs.wirl.dev, and Resend's record of each email it delivers | As long as Vercel and Resend keep them |
+| The record of each AI model call | 90 days. Monthly totals are kept 24 months |
+| What we store about payments, and the note that a free month was used | Nothing removes these automatically today |
+| Payment details and invoices at Stripe | As long as Stripe keeps them, which tax and payment laws partly decide |
 | A deleted connection | It stops working at once. Its encrypted key stays in our database. Nothing erases it today |
 | A revoked token | The hash stays, marked revoked |
 | An invitation | An open one waits until it is accepted or withdrawn, and a withdrawn one is deleted. An accepted one is kept, marked accepted, with the address, the role, who sent it and who accepted it. Nothing removes it today |
@@ -219,7 +247,7 @@ You can do these yourself:
 
 Write to us at bryce@oimo.tech, from the address you sign in with, to:
 
-- **Delete your account.** There is no button for this yet, so we do it by hand. Before you ask, delete or hand over the apps you own. We delete your email address, name, Google id and job answer, your tokens, your memberships and the invitations sent to your address, and we rename your personal organisation. Its address, made from the part of your email address before the @, stays taken, as every organisation's and app's address does. Records that refer to your account only by an internal id, such as which versions you deployed and entries in the activity record, are kept for the times above; the entries for sign-ins from a terminal or an agent also keep the computer's name. What apps stored about you is in their own databases: ask the people who run them.
+- **Delete your account.** There is no button for this yet, so we do it by hand. Before you ask, delete or hand over the apps you own, and cancel any paid plan you no longer want. Payment records stay where the law requires us or Stripe to keep them. We delete your email address, name, Google id and job answer, your tokens, your memberships and the invitations sent to your address, and we rename your personal organisation. Its address, made from the part of your email address before the @, stays taken, as every organisation's and app's address does. Records that refer to your account only by an internal id, such as which versions you deployed and entries in the activity record, are kept for the times above; the entries for sign-ins from a terminal or an agent also keep the computer's name. What apps stored about you is in their own databases: ask the people who run them.
 - **Get a copy of what we hold about you.**
 
 No tool exports an app's database yet. The app's own code can read its rows and return them.

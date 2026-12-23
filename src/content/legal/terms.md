@@ -1,6 +1,6 @@
 # Terms of service
 
-Last updated: 9 October 2026
+Last updated: 23 December 2026
 
 These terms are an agreement between you and Oimo Technologies Inc. ("wirl", "we", "us") about your use of:
 
@@ -79,15 +79,33 @@ Do not use wirl to:
 - mine cryptocurrency
 - resell or rent out wirl's hosting or computing capacity as such
 
-## 8. Fees
+## 8. Plans and payment
 
-wirl is free today. We charge for nothing and hold no payment details.
+**Plans.** Free costs nothing. Pro is a monthly subscription for one organisation. Enterprise is agreed with each customer in writing, and where that agreement differs from these terms, the agreement applies. What each plan includes and what it costs is on our [pricing page](https://www.wirl.dev/pricing), which is part of these terms. We charge only for what that page lists.
 
-If we start charging, we will tell you before anything costs money.
+**The free month.** A new organisation gets 30 days of Pro free, without a card. There is one free month per company domain. When it ends, the organisation moves to Free unless an owner has chosen Pro. If an owner chooses Pro during the free month, the first charge is made when the free month ends, or straight away if about two days or less of it are left.
+
+**Starting Pro.** Only an owner of an organisation can start Pro. By starting it, you confirm that you may commit the organisation to paying. You agree that the payment method you give is charged each month, ahead for the month to come, until Pro is cancelled.
+
+**AI credits.** Your plan includes AI credits each month, for calls to AI models made on wirl's key. Unused credits do not carry over. On Free, and during the free month, those calls stop when the credits run out. On Pro they continue, and each additional credit is charged after the month it was used in, at the price on the pricing page. Additional credits stop at the monthly limit on the pricing page. Your organisation's admins can remove that limit, or turn additional credits off. Calls already under way when a limit is reached are finished and counted.
+
+**Who takes the payment.** Stripe takes payments for us. When the checkout or the receipt says "Sold through Link", Stripe sells you the subscription on our behalf, as the merchant of record, under its Link brand. Stripe's own terms then also apply to the payment, and your card statement shows LINK.COM and our name. We never see or store your full card number.
+
+**Tax.** Prices are in US dollars and do not include tax. Tax is added at checkout where it applies. Checkout may offer to charge you in your own currency.
+
+**Cancelling.** An owner can cancel Pro at any time on the organisation's Billing page. Pro continues to the end of the month already paid for, and the organisation then moves to Free. Additional credits used before then are still charged.
+
+**Refunds.** We do not refund part of a month or unused credits, except where the law requires it. If you think a charge is wrong, write to support@wirl.dev and we will look into it and put right any mistake. Stripe may also refund a "Sold through Link" purchase under its own refund policy.
+
+**If a payment fails.** Stripe tries the payment again, and Pro continues while it does. If the payment still fails, the organisation moves to Free.
+
+**Moving to Free.** The apps you already have keep running, and nobody loses access to them. The limits of Free then apply: for example, you cannot add an app while you have as many as Free allows or more, schedules run less often, and older versions of your apps that Free does not keep are deleted for good.
+
+**Changes to prices.** We will email the owners of an organisation on Pro at least 30 days before its price goes up, or before we start charging it for something new. The change applies from the first billing month that starts after those 30 days. If you do not agree to it, cancel before then.
 
 ## 9. Ending your use, and what happens to your data
 
-You can stop using the service at any time. Delete your apps, revoke your tokens, and write to bryce@oimo.tech to have your account deleted.
+You can stop using the service at any time. If your organisation is on Pro, cancel it first, as section 8 describes. Delete your apps, revoke your tokens, and write to bryce@oimo.tech to have your account deleted.
 
 We may suspend or end your access if you break these terms, if the law requires it, or if we stop offering the service. Where we can, we will tell you first and give you time to take your apps and data.
 
@@ -96,7 +114,7 @@ When an app is deleted, by you or by us, its address stops answering at once. It
 What you can take with you today:
 
 - your apps' deployed code, with `wirl pull`
-- your apps' logs from the last 7 days, with `wirl logs`
+- your apps' logs, as far back as your plan allows and at most 7 days, with `wirl logs`
 - your apps' database rows, through your app's own code. No export tool exists yet.
 
 ## 10. Warranties, liability and indemnity
