@@ -5,8 +5,10 @@
 // mode works.
 
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { IMAGE, imageSrc } from '@/lib/articles';
 import { CSS } from '../css';
 import { GlobalDefs } from '../kit';
 import { SiteNav, SiteFoot } from './Chrome';
@@ -32,6 +34,10 @@ const LEGAL_CSS = `
 .tbx .legal th, .tbx .legal td { text-align: left; vertical-align: top; padding: 11px 14px; border-top: 1.5px solid var(--card-edge); }
 .tbx .legal thead th { border-top: 0; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .tbx .legal td code { white-space: normal; }
+.tbx .legal img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.tbx .legal .post { margin-top: 44px; display: grid; gap: 14px 28px; align-items: start; }
+.tbx .legal .post h2 { margin-top: 0; }
+@media (min-width: 641px) { .tbx .legal .post.pic { grid-template-columns: 240px 1fr; } }
 .tbx .legal hr { margin: 40px 0; border: 0; border-top: 2px dashed var(--rule); }
 @media (max-width: 640px) {
   .tbx .legal { padding-top: 12px; }
@@ -55,6 +61,10 @@ export default function LegalPage({ markdown, head, children }: { markdown: stri
           <Markdown
             remarkPlugins={[remarkGfm]}
             components={{
+              img: ({ src, alt }) => {
+                const own = imageSrc(src);
+                return own && <Image src={own} alt={alt ?? ''} {...IMAGE} sizes="(max-width: 800px) 100vw, 760px" />;
+              },
               table: ({ children }) => <div className="tbl"><table>{children}</table></div>,
             }}
           >
