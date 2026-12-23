@@ -1,8 +1,10 @@
 // The blog's articles. They are written and approved in the SEO agent (a wirl
 // of our own), which lists only what a person has approved, so publishing one
-// needs no deploy of this site. Pages are rebuilt from it every five minutes.
-// A failed read throws on purpose: Next then keeps the last good page, and a
-// build that cannot read the list fails instead of dropping every article.
+// needs no deploy of this site. Every visit reads the list, so an article shows
+// the moment it is approved.
+
+import { cache } from 'react';
+import { connection } from 'next/server';
 
 // ARTICLES_URL points a local build at a sample list.
 export const SOURCE = process.env.ARTICLES_URL ?? 'https://oimo--seo-agent.wirl.run/published';
@@ -19,12 +21,20 @@ export type Article = {
   updated_at: string;
 };
 
-/** The published articles: up to five minutes old, or read now when `fresh`. */
-export async function articles({ fresh = false } = {}): Promise<Article[]> {
-  const response = await fetch(SOURCE, fresh ? { cache: 'no-store' } : { next: { revalidate: 300 } });
+async function read(options: RequestInit): Promise<Article[]> {
+  const response = await fetch(SOURCE, options);
   if (!response.ok) throw new Error(`The article list answered ${response.status}`);
   return ((await response.json()) as { articles: Article[] }).articles;
 }
+
+/** The published articles as they are now, or a recent copy when the agent does not answer. */
+export const articles = cache(async (): Promise<Article[]> => {
+  await connection();
+  // Read on every visit too, so there is a recent copy to fall back on.
+  const kept = read({ next: { revalidate: 300 } });
+  kept.catch(() => {});
+  return read({ cache: 'no-store', signal: AbortSignal.timeout(3000) }).catch(() => kept);
+});
 
 // Every image the agent makes has this size.
 export const IMAGE = { width: 1536, height: 1024 };

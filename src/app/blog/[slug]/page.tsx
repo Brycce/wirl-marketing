@@ -3,17 +3,11 @@ import { notFound } from 'next/navigation';
 import LegalPage from '@/components/home/v2/LegalPage';
 import { articles, cover, day, IMAGE, SITE } from '@/lib/articles';
 
-export const revalidate = 300;
-
 type Props = { params: Promise<{ slug: string }> };
 
 async function find({ params }: Props) {
   const { slug } = await params;
   return (await articles()).find((a) => a.slug === slug) ?? notFound();
-}
-
-export async function generateStaticParams() {
-  return (await articles()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
