@@ -1,0 +1,29 @@
+// The blog's articles. They are written and approved in the SEO agent (a wirl
+// of our own), which lists only what a person has approved, so publishing one
+// needs no deploy of this site. Pages are rebuilt from it every five minutes.
+// A failed read throws on purpose: Next then keeps the last good page, and a
+// build that cannot read the list fails instead of dropping every article.
+
+// ARTICLES_URL points a local build at a sample list.
+const SOURCE = process.env.ARTICLES_URL ?? 'https://oimo--seo-agent.wirl.run/published';
+
+export const SITE = 'https://www.wirl.dev';
+
+export type Article = {
+  slug: string;
+  title: string;
+  description: string;
+  /** Markdown, without the title. */
+  body: string;
+  first_at: string;
+  updated_at: string;
+};
+
+export async function articles(): Promise<Article[]> {
+  const response = await fetch(SOURCE, { next: { revalidate: 300 } });
+  if (!response.ok) throw new Error(`The article list answered ${response.status}`);
+  return ((await response.json()) as { articles: Article[] }).articles;
+}
+
+export const day = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Vancouver' });
