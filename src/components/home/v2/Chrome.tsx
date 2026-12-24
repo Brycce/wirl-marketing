@@ -24,8 +24,8 @@ export function SiteNav({ home = false }: { home?: boolean }) {
         <ThemeToggle />
         <a href="https://docs.wirl.dev" className="tb-plain">Docs</a>
         <Link href="/pricing" className="tb-plain">Pricing</Link>
-        <a href={SIGN_IN} className="tb-plain">Sign in</a>
-        <a href={SIGN_IN} className="tbtn">Sign up</a>
+        <a href={SIGN_IN} className="tb-plain" data-count="sign_in_clicked">Sign in</a>
+        <a href={SIGN_IN} className="tbtn" data-count="sign_up_clicked">Sign up</a>
       </div>
     </nav>
   );
@@ -43,7 +43,7 @@ export function SiteFoot() {
           <a href="https://docs.wirl.dev">Docs</a>
           <Link href="/pricing">Pricing</Link>
           <Link href="/blog">Blog</Link>
-          <a href={SIGN_IN}>Sign in</a>
+          <a href={SIGN_IN} data-count="sign_in_clicked">Sign in</a>
           <Link href="/terms">Terms</Link>
           <Link href="/privacy">Privacy</Link>
           <span>© 2026 Wirl</span>
@@ -59,7 +59,7 @@ export function SiteFoot() {
    is in scenes/Small.tsx); without it, the page's ordinary sun button. */
 export function SignUpButton({ ink = false, label = 'Sign up with Google', className = '' }: { ink?: boolean; label?: string; className?: string }) {
   return (
-    <a href={SIGN_IN} className={`tbtn ${ink ? 'tbtn-ink tb-wl-go ' : ''}tb-su-go ${className}`.trim()}>
+    <a href={SIGN_IN} data-count="sign_up_clicked" className={`tbtn ${ink ? 'tbtn-ink tb-wl-go ' : ''}tb-su-go ${className}`.trim()}>
       <svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true" focusable="false">
         <circle cx="13" cy="13" r="13" fill={K.paper} />
         <GoogleG x={13} y={13} r={6.6} />

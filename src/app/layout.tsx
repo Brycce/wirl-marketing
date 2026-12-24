@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { copy } from '@/components/copy';
+import VisitCounts from '@/components/VisitCounts';
 import "./globals.css";
 
 // The address the site answers on: wirl.dev redirects here, and Google will not index a page that names a redirect as its main address.
@@ -103,6 +104,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased">
         {children}
+        <VisitCounts />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
