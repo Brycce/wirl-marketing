@@ -35,7 +35,7 @@ export default function Connect({ id = 'connect', after, compact = false, signUp
   }
 
   const copyKey = (
-    <button type="button" onClick={copy} className="tbtn tbtn-sm tb-copy" data-copied={copied ? 'yes' : 'no'}>
+    <button type="button" onClick={copy} data-count="setup_line_copied" className="tbtn tbtn-sm tb-copy" data-copied={copied ? 'yes' : 'no'}>
       {copied ? 'Copied' : 'Copy'}
       {copied ? (
         <span key={copied} className="tb-burst" aria-hidden="true"><i /><i /><i /></span>
@@ -55,7 +55,7 @@ export default function Connect({ id = 'connect', after, compact = false, signUp
             </div>
           </div>
           <p className="tb-below">
-            {WORKS_IN}{signUpFirst ? null : <> Or <a href="https://app.wirl.dev/login">sign up in the browser</a>.</>}
+            {WORKS_IN}{signUpFirst ? null : <> Or <a href="https://app.wirl.dev/login" data-count="sign_up_clicked">sign up in the browser</a>.</>}
           </p>
         </>
       ) : (

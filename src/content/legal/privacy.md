@@ -136,11 +136,21 @@ wirl's operators can see weekly totals: new people, new organisations, apps crea
 
 ### www.wirl.dev and docs.wirl.dev
 
-- www.wirl.dev sets no cookies and runs no analytics.
+- www.wirl.dev sets no cookies. It counts visits, as the next section describes.
 - It remembers whether you chose the light or dark theme, in your browser's local storage, under the name `wirl-theme`. That never leaves your browser.
 - It loads its fonts from Google Fonts. To fetch them, your browser sends Google your IP address, the site's address and your browser's headers. Google says it sets no cookies for this and does not use it to build profiles or for advertising.
 - **The waitlist.** If you join the waitlist, www.wirl.dev does not keep your address in a database. It sends one email, through Resend, to wirl's founder, with your address in it and as the reply-to, together with the address of the page you joined from. You receive no email. Your address then sits in that mailbox, which only wirl's founder reads, and in Resend's record of the email it delivered. To be removed, write to bryce@oimo.tech from the address you gave, and we delete the email.
 - docs.wirl.dev sets no cookies. Its only script adds "Copy" buttons to code samples, and it loads nothing from other sites.
+
+### Counting visits and first steps
+
+We use PostHog to count how many people visit www.wirl.dev, where they come from, and how many go on to use wirl. PostHog stores this for us in the United States.
+
+- **On www.wirl.dev,** we count pages opened and left, and presses of the Sign up, Sign in and Copy buttons. With each count, PostHog gets the page's address, the site you came from (its name only, not the page), any campaign tags in the link you followed, and your browser, operating system, device type, screen size, language and time zone.
+- **No cookies.** Counting stores nothing in your browser. PostHog's servers turn your IP address and browser details into a code that changes every day, so we can tell two visits on one day from two visitors, but cannot recognise you the next day. Your IP address is not kept with the counts.
+- **After you sign up,** we count four steps, each once: that you signed up, first connected an agent, first put an app live, and used wirl again in the week after your first. We send PostHog the step, when it happened, wirl's internal id for you, whether you belong to a company's organisation, and whether you were invited. We do not send your name, email address, organisation or anything about your apps. This starts with people who sign up on or after the date at the top of this page.
+- **What we do not do.** We do not record your screen, what you type, or your other clicks. We do not count anything inside the apps on wirl.run, the `wirl` tool, `@wirl/mcp` or docs.wirl.dev. We do not connect visits to www.wirl.dev with accounts.
+- **To opt out of visit counts,** open [www.wirl.dev/#no-count](https://www.wirl.dev/#no-count) once in your browser. That choice is saved in the browser's local storage, under the name `wirl-no-count`. We also do not count browsers that send Do Not Track or Global Privacy Control. To opt out of the four steps, write to bryce@oimo.tech.
 
 ### Cookies on app.wirl.dev and on apps
 
@@ -162,7 +172,7 @@ These cookies are sent only over HTTPS. An app you open may set cookies of its o
 - **To run the service:** to sign you in, put you in the right organisation, decide who may open each app, run apps, attach keys to their calls, and send the emails above.
 - **To charge for paid plans:** to take payment, count AI credits, and answer questions about a bill.
 - **To keep the service safe and to answer "what happened?":** the activity record and the request logs.
-- **To understand how wirl is used:** the weekly totals and the job answer.
+- **To understand how wirl is used:** the weekly totals, the job answer, and the counts of visits and first steps.
 
 We do not sell your data, and we do not use it for advertising. We use your apps' data and your keys only to run your apps.
 
@@ -191,6 +201,7 @@ Wherever you live, you can ask to see, correct or delete what we hold about you,
 | Resend | Sends wirl's email, including the note to our founder when someone joins the waitlist | United States, according to Resend |
 | Stripe | Takes payments for paid plans, sends receipts and invoices, and works out tax | Stripe's network |
 | OpenRouter | Passes AI model calls made on wirl's key to the company that runs the model | OpenRouter's network, and that of the company that runs the model |
+| PostHog | Counts visits to www.wirl.dev and new people's first steps | United States |
 | Vercel | Hosts www.wirl.dev and docs.wirl.dev | Vercel's network |
 
 Apart from what this page describes (what apps and the people who build them are told, what colleagues and admins see, what an invitation says, and the keys your apps send to the services they call), we share data only with these providers, and when the law requires it.
@@ -222,6 +233,7 @@ A cleanup job runs every six hours. So "after 30 days" means within about six ho
 | The gate's own lines | 7 days |
 | Request logs and our own log lines at app.wirl.dev | Up to 30 days |
 | Request logs at www.wirl.dev and docs.wirl.dev, and Resend's record of each email it delivers | As long as Vercel and Resend keep them |
+| Counts of visits and first steps, at PostHog | 1 year |
 | The record of each AI model call | 90 days. Monthly totals are kept 24 months |
 | What we store about payments, and the note that a free month was used | Nothing removes these automatically today |
 | Payment details and invoices at Stripe | As long as Stripe keeps them, which tax and payment laws partly decide |

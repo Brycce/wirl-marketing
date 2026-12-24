@@ -230,7 +230,7 @@ export default function PricingPage() {
             <h2 className="tb-h2">Start with a free month.</h2>
             <p className="tb-lede">Sign up with your work Google account and your workspace is on Pro for its first 30 days. No card needed.</p>
             <SignUpButton ink />
-            <p className="tb-form-note">Already signed up? <a href={SIGN_IN}>Sign in</a> and open your Plan page.</p>
+            <p className="tb-form-note">Already signed up? <a href={SIGN_IN} data-count="sign_in_clicked">Sign in</a> and open your Plan page.</p>
           </div>
           <ul className="tb-cl-stickers tb-cl-b" aria-hidden="true">
             {APPS.slice(4).map((app) => <li key={app.name}><AppStickerArt app={app} /></li>)}
