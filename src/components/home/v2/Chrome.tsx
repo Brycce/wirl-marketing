@@ -44,6 +44,7 @@ export function SiteFoot() {
           <Link href="/pricing">Pricing</Link>
           <Link href="/blog">Blog</Link>
           <a href={SIGN_IN} data-count="sign_in_clicked">Sign in</a>
+          <Link href="/support">Support</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/privacy">Privacy</Link>
           <span>© 2026 Wirl</span>
