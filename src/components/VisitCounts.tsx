@@ -2,7 +2,7 @@
 
 // Counts visits to www.wirl.dev and presses of its main buttons, in PostHog.
 //
-// The privacy policy (src/content/legal/privacy.md, "Counting visits") says
+// The privacy policy (src/content/legal/privacy.md, "Counting visits and use") says
 // exactly what this sends and what it does not: change the two together.
 // Nothing is stored in the browser, nobody is identified, and clicks,
 // recordings and form contents are not captured. A button is counted because
