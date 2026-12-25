@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 24 December 2026
+Last updated: 25 December 2026
 
 ## Who we are
 
