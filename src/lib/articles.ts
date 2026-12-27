@@ -51,5 +51,15 @@ export function cover({ body }: Article) {
   return src === null ? null : { src, alt };
 }
 
+/**
+ * The guides an article points to at its end: the three after it in the list,
+ * going round, so every article is linked from three others and search engines
+ * reach each one from more than the blog's front page.
+ */
+export function more(list: Article[], slug: string): Article[] {
+  const at = list.findIndex((a) => a.slug === slug);
+  return [...list.slice(at + 1), ...list.slice(0, at)].slice(0, 3);
+}
+
 export const day = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Vancouver' });
