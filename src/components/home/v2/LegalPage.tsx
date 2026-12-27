@@ -29,6 +29,9 @@ const LEGAL_CSS = `
 .tbx .legal strong { font-weight: 750; color: var(--heading); }
 .tbx .legal a { color: var(--link); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .tbx .legal code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; background: var(--card); border: 1.5px solid var(--card-edge); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+.tbx .legal blockquote { margin-top: 18px; padding: 16px 20px; background: var(--card); border: 2.5px solid var(--line); border-radius: 16px; }
+.tbx .legal blockquote > :first-child { margin-top: 0; }
+.tbx .legal blockquote code { white-space: normal; }
 .tbx .legal .tbl { margin-top: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .tbx .legal table { width: 100%; min-width: 560px; border-collapse: separate; border-spacing: 0; font-size: 15.5px; line-height: 1.5; background: var(--card); border: 2.5px solid var(--line); border-radius: 16px; }
 .tbx .legal th, .tbx .legal td { text-align: left; vertical-align: top; padding: 11px 14px; border-top: 1.5px solid var(--card-edge); }
