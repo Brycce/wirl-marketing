@@ -57,7 +57,7 @@ const EVERY_PLAN = 'On every plan: viewers are free and unlimited, you can deplo
 
 const SMALL_PRINT: { q: string; a: string }[] = [
   { q: 'Do more builders cost more?', a: 'No. Pro is one price for the workspace. Everyone can build and everyone can view, and the bill only moves if you use more than the included AI credits.' },
-  { q: 'How does the free month work?', a: 'Every new workspace gets its first 30 days of Pro free, with no card. During that month AI on Wirl\'s key stops at 5,000 AI credits. There is one free month per company domain. When it ends you are on Free unless you choose Pro, and nothing you built stops running.' },
+  { q: 'How does the free month work?', a: 'Every new workspace gets its first 30 days of Pro free, with no card. During that month AI on Wirl\'s key stops at 5,000 AI credits, or at 500 if you sign up with a personal account such as Gmail. There is one free month per company domain. When it ends you are on Free unless you choose Pro, and nothing you built stops running.' },
   { q: 'What is an AI credit?', a: 'One cent. AI credits pay for AI model calls made on Wirl\'s key, at OpenRouter\'s price plus 35 percent. They are one pool for the whole workspace and do not carry over to the next month.' },
   { q: 'What happens when the AI credits run out?', a: 'On Free, AI calls on Wirl\'s key stop until the next month. On Pro they carry on, and each additional credit is $0.01 on the next invoice. The extra stops at $200 a month unless an admin changes that. Your tools keep running either way.' },
   { q: 'What happens at the fourth tool?', a: 'Free covers three tools in a workspace, shared or private. A fourth is refused until you delete one or move to Pro. The three you have keep running.' },
@@ -78,7 +78,7 @@ const ROWS: [string, string, string, string][] = [
   ['Rollback', 'Versions from the last 7 days, never fewer than 3', '30 days, the last 10 versions at most', 'Per contract'],
   ['Logs', 'Last 24 hours', 'Last 3 days', 'Export, per contract'],
   ['Support', 'Docs', 'Email', 'Named contact, SLA'],
-  ['First month', 'Always free', 'Free, no card; AI stops at 5,000 AI credits', 'Per contract'],
+  ['First month', 'Always free', 'Free, no card; AI stops at 5,000 AI credits, or 500 with a personal account', 'Per contract'],
 ];
 
 const PP_CSS = `
