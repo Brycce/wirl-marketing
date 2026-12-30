@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import LegalPage from '@/components/home/v2/LegalPage';
-import { articles, cover, day, IMAGE, SITE } from '@/lib/articles';
+import { articles, cover, day, IMAGE, more, SITE } from '@/lib/articles';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,6 +31,7 @@ export default async function Page(props: Props) {
   const article = await find(props);
   const { slug, title, description, body, first_at, updated_at } = article;
   const picture = cover(article);
+  const others = more(await articles(), slug);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -47,6 +49,16 @@ export default async function Page(props: Props) {
       markdown={body}
       head={<><h1>{title}</h1><p className="when">Updated {day(updated_at)}</p></>}
     >
+      {others.length > 0 && (
+        <>
+          <h2>More guides</h2>
+          <ul>
+            {others.map((a) => (
+              <li key={a.slug}><Link href={`/blog/${a.slug}`}>{a.title}</Link></li>
+            ))}
+          </ul>
+        </>
+      )}
       {/* "<" is escaped so no title can close the script element. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     </LegalPage>
