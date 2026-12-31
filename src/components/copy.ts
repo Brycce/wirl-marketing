@@ -80,6 +80,7 @@ export const copy: Copy = {
   faq: [
     { q: 'What is Wirl?', a: "A place to host the internal tools your people build, behind your company's Google sign-in by default." },
     { q: 'Does it work with AI coding agents?', a: 'Yes. Claude Code, Codex, Cursor, anything that speaks MCP.' },
+    { q: 'What can it run?', a: 'Web apps, automations and agents written in JavaScript or TypeScript. It does not run Python.' },
     { q: 'Who can open an app?', a: 'Everyone at your company, unless the builder narrows it to named people or makes it public.' },
     { q: 'What does the log record?', a: 'Who deployed, shared, opened, was refused, changed a key, or was removed, and what each app called, by host. Never request contents, never a key.' },
     { q: 'Is it a Vercel replacement?', a: 'For internal tools, yes. Vercel is still for the site you show the world.' },
